@@ -1,225 +1,361 @@
-# MarketLens (Stompbox Competitor Intelligence)
+<div align="center">
 
-Live AI-assisted competitor intelligence demo for Stompbox, presented as **MarketLens**.
-Product images: [docs/product-images.md](docs/product-images.md). See [CLAUDE.md](CLAUDE.md)
-for the full plan, rules and phase breakdown.
+# MarketLens
 
-**Status:** Phases 1–7 complete (catalogue, search, competitor discovery with
-LLM 1, competitor domain review, product intelligence with LLM 2, deterministic
-matching and price validation, end-to-end pipeline runs with progress events and
-cancellation). Phase 8 (live dashboard) is implemented. UK relevance comes from LLM 1's
-UK-focused search strategy (Stage 8.1, 22 Nov 2026; no UK verification or gate), and
-discovered retailers that pass basic checks are searched automatically (capped, never
-benchmarks). The
-three-task Product Intelligence Agent was evaluated live twice on 19 Nov 2026
-(Stage 6 and 6.2, two products on two retailers), and Stage 6.3 pre-demo hardening
-(20 Nov 2026) is awaiting review before the next checkpoint. Phase 9 (testing and
-demo preparation) has not started. Every stage runs without OpenRouter credentials
-(no-LLM mode); LLM 1/LLM 2 activate when `OPENROUTER_API_KEY` and
-`LLM1_MODEL`/`LLM2_MODEL` are set (accuracy and cost at scale not yet evaluated).
-SB-028 is the approved Les Paul Standard '60s Figured LH; its price baseline
-(£579, recorded as a sale price) still awaits confirmation (see
-[docs/product-matching.md](docs/product-matching.md)). Search and retrieval provider: **Exa** (Tavily
-optional, no automatic fallback; Brave disabled). See
-[docs/search-provider-evaluation.md](docs/search-provider-evaluation.md) and
-[docs/competitor-discovery.md](docs/competitor-discovery.md),
-[docs/competitor-review.md](docs/competitor-review.md),
-[docs/product-intelligence.md](docs/product-intelligence.md),
-[docs/product-matching.md](docs/product-matching.md) and
-[docs/pipeline.md](docs/pipeline.md).
+**See your market differently.**
 
-## Layout
+Competitive intelligence for modern retailers.
 
-```text
-backend/            FastAPI + Pydantic service
-  app/
-    api/            HTTP routes
-    core/           settings (environment-driven)
-    schemas/        Pydantic models and shared status enums
-    services/       catalogue/competitor loading, domain + URL normalisation, text matching,
-                    review_store (SQLite review decisions), prices (price-text parsing)
-      matching/     Phase 6 deterministic matching + price validation (+ CLI)
-    orchestration/  Phase 7 pipeline runs: stages, in-memory run store, events
-      search/       provider interface + Exa, Tavily, Brave adapters
-      llm/          LLM interface + OpenRouter client (strict structured output)
-    agents/
-      discovery/    LLM 1 competitor discovery agent, rules, prompts, CLI
-      intelligence/ LLM 2 product intelligence agent, evidence checks, prompts, CLI
-    benchmark/      search-provider benchmark (CLI)
-    main.py         app factory; loads and validates the catalogue at startup
-  tests/            pytest suite (no network; HTTP is mocked)
-frontend/           React + Vite + TypeScript live dashboard (Phase 8) and domain review
-data/catalogue/     Stompbox 100-product workbook (source of products AND competitors)
-data/benchmark_runs/  raw benchmark output (git-ignored)
-data/discovery_runs/  discovery CLI output with evidence (git-ignored)
-data/review/        competitor review decisions, SQLite (git-ignored)
-data/intelligence_runs/  product intelligence CLI output (git-ignored)
-data/matching_runs/ matching CLI output (git-ignored)
-docs/               evaluation reports and benchmark summaries
+[![Python 3.13](https://img.shields.io/badge/Python-3.13-3776AB?logo=python&logoColor=white)](backend/requirements.txt)
+[![FastAPI](https://img.shields.io/badge/FastAPI-0.162-009688?logo=fastapi&logoColor=white)](backend/requirements.txt)
+[![Pydantic](https://img.shields.io/badge/Pydantic-2-E92063?logo=pydantic&logoColor=white)](backend/requirements.txt)
+[![React 19](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)](frontend/package.json)
+[![TypeScript](https://img.shields.io/badge/TypeScript-7-3178C6?logo=typescript&logoColor=white)](frontend/package.json)
+[![Vite](https://img.shields.io/badge/Vite-8-646CFF?logo=vite&logoColor=white)](frontend/package.json)
+[![SQLite](https://img.shields.io/badge/SQLite-review%20store-003B57?logo=sqlite&logoColor=white)](docs/competitor-review.md)
+
+[Overview](#overview) · [Capabilities](#key-capabilities) · [Screenshots](#product-screenshots) · [How it works](#how-it-works) · [Getting started](#getting-started) · [Current demo](#current-demo-and-validation) · [Limitations](#limitations-and-roadmap)
+
+</div>
+
+MarketLens finds the retailers competing with you, locates the products they sell that match yours,
+and reads their current prices and stock status straight from their product pages. Every fact it
+shows links back to the page it came from, with the exact text that supports it. AI models do the
+searching and reading; deterministic code decides what counts as a match and which prices can be
+compared.
+
+The current demonstration runs on the catalogue of **Stompbox**, a UK musical-instrument retailer.
+
+<p align="center">
+  <img src="frontend/public/landing/overview.webp" alt="MarketLens Overview page showing exact matches, a match distribution bar and two price comparisons for a recorded run" width="900">
+  <br>
+  <sub><em>Overview of a recorded demo run (20 Nov 2026): exact matches across two competitors and the price comparisons that passed every eligibility check.</em></sub>
+</p>
+
+---
+
+## Overview
+
+### The problem
+
+Knowing where you stand on price and range means answering, product by product: who else sells
+this, is it really the same item, what does it cost there today, and can a customer buy it? Done by
+hand, this is slow and error-prone. Done by naive automation, it confuses a left-handed guitar
+with a right-handed one, a used item with a new one, or a "was" price with the current one.
+
+### What MarketLens does
+
+1. **Pick products** from your catalogue (up to five per run).
+2. **Find competitors.** MarketLens reuses your known competitors and searches the web for other
+   retailers selling the same kind of product.
+3. **Review new domains.** Newly found companies are classified and queued; a person approves or
+   rejects them before they are treated as trusted competitors.
+4. **Search and read product pages** on approved competitor sites.
+5. **Extract and verify.** Product identity, price and availability are extracted, and every value
+   must be backed by a verbatim quote from the page.
+6. **Match and compare.** Rule-based matching decides whether each listing is the exact product, a
+   cosmetic variant, a similar alternative or not a match. Only verified, current prices for exact
+   matches from benchmark competitors are compared with yours.
+7. **Watch it happen** in a live dashboard, and open the evidence behind any result.
+
+### Why it matters
+
+- **Trustworthy comparisons.** A price difference appears only when the match, the price and the
+  seller all pass explicit checks. Everything else is labelled, not hidden.
+- **Traceable results.** Source URL, retrieval time and supporting quote are kept for each fact.
+- **Human control where it counts.** New competitors need a reviewer's decision before they become
+  price benchmarks.
+
+---
+
+## Key capabilities
+
+| Capability | What it does |
+|---|---|
+| **Competitor discovery** | Reuses configured competitors and searches the web for further retailers selling the selected products. Company names and cited URLs must appear in the search evidence; nothing is invented. |
+| **Classification and human review** | Each new domain gets a company type (retailer, specialist retailer, manufacturer, marketplace, directory, other) and a competitor class (Direct Competitor, Related Retailer, Needs Review). Reviewers approve or reject in the dashboard; decisions are versioned and persist between runs. |
+| **Product search across competitor domains** | Global and domain-restricted searches. Only configured, reviewer-approved and (optionally, capped per run) automatically eligible domains are searched. Pending and rejected domains never are. |
+| **Product information and price extraction** | Title, brand, model, SKU, specifications, current displayed price and currency, availability and product options are extracted from the retrieved page. |
+| **Evidence-backed extraction** | Every extracted value needs a verbatim quote that code finds in the page text. Unsupported values stay empty with an explicit status. Was / RRP / finance / delivery amounts are excluded. |
+| **Product matching and variant handling** | Deterministic checks on brand, model identifier, handedness, finish, string count, size, configuration, electronics, bundles and condition. Similar products are never labelled exact; uncertain cases go to review. |
+| **Price-comparison eligibility** | A price is compared only if it is a valid, verified, current GBP price, on an exact match, from a benchmark-eligible competitor, for a comparable (new) condition. Alternative-product prices are shown separately and never compared. |
+| **Live dashboard and review workflow** | Run products, follow seven pipeline stages over Server-Sent Events, review discovered domains, and inspect price, identity and source evidence per listing. |
+| **Product images** | Catalogue and competitor listing images from each product's own page, served through a backend cache. Display only: images never influence a match. |
+
+---
+
+## Product screenshots
+
+All screenshots come from a real recorded run in the Stompbox demonstration (20 Nov 2026). They
+were captured before catalogue images were collected, so product thumbnails show placeholders.
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <img src="frontend/public/landing/products.webp" alt="Product Intelligence page comparing competitor listings for the Boss RC-5">
+      <br><sub><b>Product Intelligence.</b> One catalogue product against each competitor listing: match status, condition, availability, validated price and the difference to Stompbox. Similar alternatives appear in a separate section without a difference.</sub>
+    </td>
+    <td width="50%" valign="top">
+      <img src="frontend/public/landing/evidence.webp" alt="Evidence drawer showing the verbatim price quote, source URL and retrieval time">
+      <br><sub><b>Evidence drawer.</b> The verbatim page text behind a price, the source URL, retrieval time and how the comparison was calculated. Identity and source evidence are on the other tabs.</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <img src="frontend/public/landing/runs.webp" alt="Live Runs page showing seven completed pipeline stages and per-product progress">
+      <br><sub><b>Live Runs.</b> The seven pipeline stages, per-product progress and reported usage for a run, streamed live while it executes.</sub>
+    </td>
+    <td width="50%" valign="top">
+      <img src="frontend/public/landing/domains.webp" alt="Domain Review page with pending competitor domains and approve and reject controls">
+      <br><sub><b>Domain Review.</b> Domains discovered by a run, why each was or was not searched, and approve / reject decisions that apply from the next run.</sub>
+    </td>
+  </tr>
+</table>
+
+> The SB-001 price difference shown in these screenshots uses a Stompbox baseline price that has
+> not been confirmed. It illustrates the comparison workflow, not Stompbox's competitive position.
+
+---
+
+## How it works
+
+MarketLens splits the work between two language models that **propose** and deterministic Python
+that **decides**.
+
+| Component | Responsibility | Decides? |
+|---|---|---|
+| **LLM 1: Competitor Discovery** | Plans discovery searches; proposes company name, type, categories and competitor class for each new domain, citing search evidence. | No. Proposals only. |
+| **LLM 2: Product Intelligence** | Per retrieved page: extracts product fields with verbatim quotes, then proposes a match relationship (exact, equivalent variant, similar, not a match). | No. Proposals only; it can only push a result towards human review. |
+| **Python rules** | Domain normalisation and deduplication, search eligibility, quote verification, price parsing and sale-price exclusion, variant checks, final match status, price-comparison eligibility, and differences. | **Yes.** |
+| **Orchestrator** | Runs the seven stages, isolates failures per stage, domain and product, supports timeouts and cancellation, and streams events. | Yes (state transitions). |
+| **Exa** | Primary search and page-retrieval provider, behind a provider interface. | n/a |
+| **OpenRouter** | LLM routing for both models, with strict structured output. | n/a |
+| **SQLite** | Persistent reviewer decisions, decision history and the evidence snapshot per discovered domain. Run state itself is in memory. | n/a |
+| **Dashboard** | Run control, live progress, review and evidence inspection. | n/a |
+
+Without an OpenRouter key, both agents run in a no-LLM mode: real search and retrieval still run,
+new domains wait for review, and nothing is extracted or invented.
+
+### Architecture
+
+```mermaid
+flowchart TD
+    A["Catalogue workbook<br/>products and configured competitors"] --> B["Selected products<br/>1 to 5 per run"]
+    B --> C["LLM 1: competitor discovery<br/>search via Exa"]
+    C --> D["Python: domain rules<br/>normalise, deduplicate, eligibility"]
+    D --> E[("SQLite review queue<br/>and decisions")]
+    E <--> R["Reviewer approves or rejects<br/>in the dashboard"]
+    E --> F["Python: search targets<br/>configured + approved + capped automatic"]
+    F --> G["Exa: product search<br/>global and domain-restricted"]
+    G --> H["Exa: page retrieval"]
+    H --> I["LLM 2: extraction<br/>fields with verbatim quotes"]
+    I --> J["Python: evidence checks<br/>quotes, prices, availability"]
+    J --> K["LLM 2: match proposal"]
+    K --> L["Python: matching<br/>identity, variants, condition, bundles"]
+    L --> M["Python: price eligibility<br/>exact + verified + benchmark + GBP"]
+    M --> N["In-memory run state"]
+    N -->|Server-Sent Events| O["Live dashboard"]
 ```
 
-## Requirements
+Domains discovered in a run are queued for review and are not searched in that run unless they
+pass the automatic eligibility rules and automatic search is switched on. Approvals take effect
+from the next run.
+
+---
+
+## Technology stack
+
+| Area | Technologies |
+|---|---|
+| **Backend** | Python 3.13, FastAPI, Uvicorn, Pydantic and pydantic-settings, HTTPX, openpyxl (catalogue workbook), publicsuffixlist (domain normalisation) |
+| **Frontend** | React 19, TypeScript, Vite; no UI or charting libraries (hash routing, inline SVG icons, CSS tokens) |
+| **AI and search** | OpenRouter (both LLMs; evaluated with `openai/gpt-6-luna`), Exa (search and retrieval); Tavily implemented as an optional provider |
+| **Storage** | SQLite via the standard-library `sqlite3` (review decisions); Excel workbook and a JSON sidecar (catalogue and images); in-memory run state |
+| **Live updates** | Server-Sent Events, resumable with `Last-Event-ID` |
+| **Testing and quality** | pytest (backend, network mocked); Vitest, Testing Library and jsdom (frontend); oxlint |
+
+---
+
+## Getting started
+
+### Prerequisites
 
 - Python 3.13
-- Node.js 24 / npm 11
+- Node.js 24 and npm 11
+- An [Exa](https://exa.ai) API key to run searches
+- Optional: an [OpenRouter](https://openrouter.ai) API key to enable LLM 1 and LLM 2
 
-## Backend
+The catalogue workbook is expected at
+`data/catalogue/Stompbox_100_Product_Catalogue_No_Sale_Pricing.xlsx`. The backend validates it at
+startup and refuses to start if it is missing or any row is invalid.
+
+### 1. Backend
 
 ```bash
 cd backend
 python -m venv .venv
-.venv/Scripts/activate          # Windows; use `source .venv/bin/activate` elsewhere
+.venv/Scripts/activate            # Windows; use `source .venv/bin/activate` on macOS/Linux
 pip install -r requirements-dev.txt
-cp .env.example .env            # add EXA_API_KEY; OPENROUTER_API_KEY + LLM1_MODEL are optional
-uvicorn app.main:app --reload   # http://127.0.0.1:8000, docs at /docs
-pytest
+cp .env.example .env              # then add your keys (see below)
+uvicorn app.main:app --reload
 ```
 
-The app refuses to start if the workbook is missing or any row fails validation;
-the error lists each offending row.
+The API runs at <http://127.0.0.1:8000>, with interactive API docs at
+<http://127.0.0.1:8000/docs>.
 
-### Configuration
+### 2. Configuration
 
-All settings come from environment variables or `backend/.env` (git-ignored). See
-[backend/.env.example](backend/.env.example).
+All settings come from environment variables or `backend/.env`, which is git-ignored. Start from
+[backend/.env.example](backend/.env.example); never commit keys.
 
-| Variable | Default | Purpose |
-|---|---|---|
-| `CATALOGUE_PATH` | `data/catalogue/Stompbox_100_Product_Catalogue_No_Sale_Pricing.xlsx` | Catalogue workbook |
-| `CATALOGUE_PRODUCTS_SHEET` | `Products` | Product sheet name |
-| `CATALOGUE_COMPETITORS_SHEET` | `Competitors` | Competitor sheet name |
-| `SEARCH_PROVIDER` | unset (set `exa`) | Active provider. `exa` is the chosen provider; `tavily` is optional; `brave` is disabled |
-| `EXA_API_KEY`, `TAVILY_API_KEY`, `BRAVE_SEARCH_API_KEY` | unset | Provider keys (held as `SecretStr`, never logged) |
-| `SEARCH_TIMEOUT_SECONDS` / `CONTENT_TIMEOUT_SECONDS` | `20` / `45` | Per-request timeouts |
-| `SEARCH_MAX_RETRIES` | `2` | Retries on 429/5xx/timeouts (honours `Retry-After`) |
-| `OPENROUTER_API_KEY` | unset | OpenRouter key (`SecretStr`) |
-| `LLM1_MODEL` | unset | LLM 1 model id on OpenRouter; must support structured outputs. With the key, enables `LLM_ENABLED` discovery. Chosen: `openai/gpt-6-luna` |
-| `LLM1_TEMPERATURE` / `LLM2_TEMPERATURE` | unset | Sent only when set (an explicit `0` is sent). Leave unset for models that reject it, such as reasoning models |
-| `LLM1_REASONING_EFFORT` / `LLM2_REASONING_EFFORT` | unset | `none`, `minimal`, `low`, `medium`, `high` or `xhigh`; sent as OpenRouter `reasoning.effort` (reasoning text excluded). Configured: `low` |
-| `LLM1_MAX_COMPLETION_TOKENS` / `LLM2_MAX_COMPLETION_TOKENS` | `6000` / `3000` | Output budget, including reasoning tokens. Configured: `12000` / `8000` |
-| `DISCOVERY_USE_LLM` | `true` | `false` forces `LLM_DISABLED` discovery even when the LLM is configured |
-| `REVIEW_DB_PATH` | `data/review/competitor_review.sqlite3` | Persistent competitor review decisions |
-| `LLM2_MODEL` | unset | LLM 2 (extraction) model id on OpenRouter; independent of `LLM1_MODEL`. With the key, enables `LLM_ENABLED` product intelligence. Chosen: `openai/gpt-6-luna` |
-| `INTELLIGENCE_USE_LLM` | `true` | `false` forces `LLM_DISABLED` product intelligence |
-| `INTELLIGENCE_MAX_PAGES_PER_DOMAIN` / `_PER_PRODUCT` | `2` / `20` | Page retrieval and extraction caps |
-| `MATCHING_PRICE_MAX_AGE_HOURS` | `24` | Older price evidence is `STALE` and never compared |
-| `PIPELINE_MAX_PRODUCTS_PER_RUN` / `PIPELINE_MAX_ACTIVE_RUNS` | `5` / `2` | Run limits |
-| `PIPELINE_RUN_TIMEOUT_SECONDS` / `_DISCOVERY_` / `_PRODUCT_` | `1800` / `300` / `600` | Timeouts (run, discovery stage, per product) |
-| `PIPELINE_RUN_TTL_MINUTES` / `PIPELINE_MAX_RUNS_RETAINED` | `120` / `50` | In-memory retention of finished runs |
-| `PIPELINE_SEARCH_AUTO_APPROVED` | `true` | Search automatically search-eligible discovered retailers (this run's and stored ones; never benchmarks) |
-| `MAX_AUTO_SEARCH_TARGETS` | `5` | At most this many automatic domains searched per run (configured and approved domains do not count) |
-| `DISCOVERY_EXCLUDED_COMPETITOR_DOMAINS` | `["pmtonline.co.uk"]` | Competitors removed by the user (PMT): excluded from discovery and never written to the review queue |
-| `MARKETPLACE_DOMAIN_LABELS` | `["amazon","ebay","reverb","etsy","gumtree"]` | Never searched automatically; can only be approved as `marketplace` |
+| Variable | Needed for |
+|---|---|
+| `SEARCH_PROVIDER=exa` | Selects Exa (already set in the example file) |
+| `EXA_API_KEY` | Any discovery or product search. Without it, the catalogue still loads but runs are refused. |
+| `OPENROUTER_API_KEY` | LLM 1 and LLM 2. Without it, both run in no-LLM mode. |
+| `LLM1_MODEL`, `LLM2_MODEL` | The OpenRouter model ids. There is no default; the model must support structured outputs. |
+| `PIPELINE_SEARCH_AUTO_APPROVED` | Whether automatically eligible discovered retailers are searched (capped by `MAX_AUTO_SEARCH_TARGETS`). |
 
-Provider and discovery tuning options are listed in `.env.example`. Never commit keys.
+Timeouts, retries, run limits and other tuning options are documented in the example file.
 
-### Search providers
+### 3. Frontend
 
-`app/services/search` defines `SearchProvider` (`search(query)`, `retrieve(urls)`)
-and the provider-neutral schemas in `app/schemas/search.py`. Use
-`get_configured_provider(settings)` to get the active one. Domain scope is
-enforced deterministically after every search, whatever the provider's own
-filter returns. Brave cannot retrieve page content.
-
-```bash
-python -m app.benchmark.search_benchmark --dry-run   # plan only
-python -m app.benchmark.search_benchmark             # Exa + Tavily (default)
-python -m app.benchmark.search_benchmark --rescore <run_id>   # re-score saved raw data, no API calls
-```
-
-### Competitor discovery (Phase 3)
-
-```bash
-python -m app.agents.discovery.cli SB-001 SB-044   # summary + full result in data/discovery_runs/
-```
-
-See [docs/competitor-discovery.md](docs/competitor-discovery.md) for the flow and approval rules.
-
-### Product intelligence (Phase 5)
-
-```bash
-python -m app.agents.intelligence.cli SB-001 --domains andertons.co.uk gear4music.com
-```
-
-See [docs/product-intelligence.md](docs/product-intelligence.md).
-
-### Product matching (Phase 6)
-
-```bash
-python -m app.services.matching.cli data/intelligence_runs/<run_id>.json   # no API calls
-```
-
-See [docs/product-matching.md](docs/product-matching.md).
-
-### API
-
-| Method | Path | Description |
-|---|---|---|
-| GET | `/api/health` | Status plus loaded product/competitor counts |
-| GET | `/api/catalogue/products` | List products. Optional `q` (all terms must match name/brand/model/SKU/keywords), `category`, `subcategory`, `brand` (case-insensitive exact) |
-| GET | `/api/catalogue/products/{product_id}` | Single product, 404 if unknown |
-| POST | `/api/catalogue/products/lookup` | Body `{"product_ids": [...]}` (1–100). Returns products in request order, de-duplicated. Any unknown ID returns 404 with `missing_ids` |
-| GET | `/api/catalogue/categories` | Category/subcategory product counts |
-| GET | `/api/competitors` | Configured competitor domains |
-| GET | `/api/discovery/config` | Discovery mode (`LLM_ENABLED`/`LLM_DISABLED`), reason when disabled, automatic search on/off and its cap. No secrets |
-| POST | `/api/discovery/runs` | Body `{"product_ids": [...]}` (1–10). Runs competitor discovery and returns mode, candidates, evidence, decisions and targeted queries. The run is not stored; its candidates enter the review queue and saved decisions are applied. 503 only if the search provider is not configured |
-| GET | `/api/review/candidates?status=` | Review queue (`PENDING`/`APPROVED`/`REJECTED`) |
-| GET | `/api/review/candidates/{domain}` | Evidence, automatic reasons and decision history |
-| POST | `/api/review/candidates/{domain}/approve`, `.../reject` | Record a decision (201; 409 if one exists) |
-| PUT | `/api/review/decisions/{domain}` | Explicitly change a decision (versioned) |
-| GET | `/api/review/decisions?decision=` | Current decisions |
-| GET | `/api/intelligence/config` | Product intelligence mode, LLM 2 model, search targets and skipped targets. No secrets |
-| POST | `/api/runs` | Start a pipeline run: body `{"product_ids": [...] (1–5), "run_discovery": true, "domains": [...]?}`; 202 |
-| GET | `/api/runs`, `/api/runs/{id}` | Run list / state: status, stages, progress, summary (in memory, temporary) |
-| GET | `/api/runs/{id}/result` | Consolidated results (filled progressively) |
-| GET | `/api/runs/{id}/events?after=` / `/stream` | Progress events as JSON / Server-Sent Events (resumable via `Last-Event-ID`) |
-| POST | `/api/runs/{id}/cancel` | Cancel an active run (202; 409 if finished) |
-| POST | `/api/matching/evaluate` | Body: a Phase 5 `IntelligenceRunResult`. Returns match status, variant/condition checks, price validation and comparison eligibility per candidate. Deterministic, no key, not stored |
-| POST | `/api/intelligence/runs` | Body `{"product_ids": [...] (1–5), "domains": [...]?}`. Searches approved domains, retrieves pages, extracts evidence-checked product fields. Not stored. No match decisions (Phase 6) |
-
-Prices are serialised as decimal strings with two decimal places (`"189.99"`) to
-avoid float rounding.
-
-## Frontend
+In a second terminal, with the backend running:
 
 ```bash
 cd frontend
 npm install
-npm run dev      # http://localhost:5173, proxies /api to the backend on :8000
-npm run build
-npm run lint
-npm test         # Vitest + Testing Library (jsdom); no backend needed
+npm run dev
 ```
 
-Four pages, in a sidebar:
+| URL | Page |
+|---|---|
+| <http://localhost:5173/> | Product landing page |
+| <http://localhost:5173/#/dashboard> | Dashboard (Overview, Product Intelligence, Live Runs, Domain Review) |
 
-- **Overview:** KPIs, match status, competitor coverage, eligible price
-  comparisons and products without an exact match, for the selected run.
-- **Product Intelligence:** the product reference and a competitor comparison
-  table with expandable source, identity and price evidence. Differences are
-  shown only when the backend marks the comparison eligible.
-- **Live Runs:** select up to 5 products, start a run, and follow the 7 pipeline
-  stages, per-product progress and the event timeline over SSE. Cancel needs
-  confirmation.
-- **Domain Review:** pending, approved and rejected domains (the Phase 4
-  workflow), the configured competitors, and excluded or skipped domains.
-  Approvals apply to the next run.
+The Vite dev server proxies `/api` to the backend on `127.0.0.1:8000`.
 
-See [docs/dashboard.md](docs/dashboard.md). Start the backend first. The dev
-server proxies `/api` to `127.0.0.1:8000`.
+### 4. Tests
 
-## Data notes
+```bash
+# from backend/
+pytest                            # backend suite; no network, HTTP is mocked
 
-- **Products:** 100 rows from the workbook's `Products` sheet, mapped 1:1 onto
-  `StompboxProduct`. The research and audit columns (`verification_status`,
-  `source_type`, `evidence_url`, `last_checked`, price audit notes, etc.) are kept
-  verbatim under `provenance`.
-- **Prices:** observed Stompbox snapshot from 2026-11-09, not live. Missing prices
-  stay `null`; they are never set to 0.
-- **`stompbox_sku`:** may hold WooCommerce internal IDs (`child-6768`). These are
-  not manufacturer model numbers and must not be used for exact matching.
-- **Competitors:** 13 rows from the workbook's `Competitors` sheet, deduplicated by
-  normalised hostname (lowercase, `www.` stripped). The free-text `classification`
-  is kept as-is and mapped to a `company_type` enum through an explicit table, so an
-  unknown classification is a load error, not a guess. `Reference only` entries
-  (Gibson) get `price_benchmark=false`.
+# from frontend/
+npm test                          # Vitest + Testing Library; no backend needed
+npm run lint                      # oxlint
+npm run build                     # type-check and production build
+```
+
+---
+
+## Project structure
+
+```text
+backend/
+  app/
+    api/             HTTP routes: catalogue, discovery, review, intelligence, matching, runs, images
+    agents/
+      discovery/     LLM 1 competitor discovery: agent, rules, prompts, CLI
+      intelligence/  LLM 2 product intelligence: extraction, evidence checks, match proposals
+    services/
+      search/        Provider interface with Exa, Tavily and Brave adapters
+      llm/           OpenRouter client with strict structured output
+      matching/      Deterministic matching, price validation and comparison eligibility
+      images/        Product image extraction, safe fetching and catalogue image collector
+      review_store.py  SQLite review queue, decisions and history
+    orchestration/   Pipeline stages, in-memory run store, SSE events
+    schemas/         Pydantic models and shared status enums
+    stage9/          Budget-controlled evaluation tooling (ledger, harness, scoring, replay)
+    core/            Environment-driven settings
+  tests/             pytest suite
+frontend/
+  src/
+    app/             Shell, sidebar, router, run context
+    pages/           Overview, Product Intelligence, Live Runs, Domain Review
+    dashboard/       Run controls, pipeline stepper, comparison table, evidence panel
+    components/      Shared UI components
+    landing/         Product landing page
+  public/landing/    Screenshots of a recorded run
+data/catalogue/      Catalogue workbook and product image sidecar
+docs/                Design notes and evaluation records
+```
+
+### Documentation
+
+| Topic | Document |
+|---|---|
+| Competitor discovery and classification | [docs/competitor-discovery.md](docs/competitor-discovery.md) |
+| Domain review workflow | [docs/competitor-review.md](docs/competitor-review.md) |
+| Search provider evaluation | [docs/search-provider-evaluation.md](docs/search-provider-evaluation.md) |
+| Product intelligence (LLM 2) | [docs/product-intelligence.md](docs/product-intelligence.md) |
+| Matching and price rules | [docs/product-matching.md](docs/product-matching.md) |
+| Pipeline, stages and events | [docs/pipeline.md](docs/pipeline.md) |
+| Dashboard | [docs/dashboard.md](docs/dashboard.md) |
+| Product images | [docs/product-images.md](docs/product-images.md) |
+| End-to-end evaluation | [docs/stage9/README.md](docs/stage9/README.md), [docs/stage9-budget.md](docs/stage9-budget.md) |
+
+---
+
+## Current demo and validation
+
+| | |
+|---|---|
+| **Demonstration** | Stompbox, a UK musical-instrument retailer |
+| **Catalogue** | 100 products, with 13 configured competitors |
+| **Catalogue images** | 99 of 100 found and verified. SB-044 (a left-handed guitar) is deliberately withheld because the available images appear to show a right-handed instrument. |
+| **End-to-end evaluation** | Complete (signed off 1 Dec 2026): live, budget-controlled runs on six products across four categories, with competitor discovery on |
+| **Human verification** | 48 of 48 sampled results accepted, 0 rejected |
+| **Backend tests** | 1,479 passed |
+
+The 48 human-verified items covered:
+
+| Group | Items | Result |
+|---|---|---|
+| Proposed exact matches: correct product and variant? | 22 | All accepted |
+| Price-eligible results: correct current standard GBP price? | 9 | All accepted |
+| Similar-match and review-required samples | 15 | All accepted |
+| Possible missed matches | 2 | Both confirmed as correct non-matches |
+
+**How to read these results.** They describe a small, purposely chosen evaluation set on one
+retailer's catalogue. They are not a measure of general model accuracy or market-wide matching
+precision. Discovery relevance, availability and full extraction accuracy were outside the human
+review.
+
+**Price competitiveness has not been demonstrated.** The only direct price comparisons in the
+evaluation are for SB-001 and SB-028, and their Stompbox baseline prices remain unconfirmed.
+
+---
+
+## Limitations and roadmap
+
+### Current limitations
+
+- **Single demonstration.** Validated only on the Stompbox catalogue and UK musical-instrument
+  retailers. The design is not tied to an industry, but no other retail sector has been tested.
+- **Demo scale.** Runs cover one to five selected products; there is no full-catalogue batch mode.
+- **No history.** Run state lives in memory and is cleared on restart. There is no price history
+  or scheduled monitoring.
+- **Standard prices only.** Sale analysis, discounts and crossed-out prices are out of scope.
+- **Unconfirmed baselines.** Two Stompbox prices used in comparisons (SB-001, SB-028) are
+  unconfirmed.
+- **Local use.** The backend has no authentication or rate limiting and is not hardened for
+  public exposure.
+- **Cost and latency** have been measured only on the small evaluation runs, not at scale.
+
+### Possible next steps
+
+These are planned directions, not implemented features:
+
+- Validation with additional retailers and other retail categories.
+- Confirmed baseline prices and a broader price-comparison evaluation.
+- Further matching improvements for hard variant cases.
+- Broader image coverage, including listings where the source image is unreliable.
+- Optional persistence for run history.
+
+---
+
+## License and contributions
+
+No license has been published for this repository, and contribution guidelines have not been
+established. Please contact the repository owner before reusing the code or proposing changes.
