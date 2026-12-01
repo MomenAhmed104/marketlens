@@ -1,15 +1,150 @@
 {
  "version": 1,
- "generated_at": "2026-11-22T20:02:55.250166+00:00",
+ "generated_at": "2026-12-01T05:02:32.091703+00:00",
  "images": {
   "SB-001": {
-   "status": "FETCH_FAILED",
-   "url": null,
-   "source_page_url": "https://stompbox.co.uk/product/boss-rc-5-loop-station-guitar-pedal/",
-   "source": null,
+   "status": "FOUND",
+   "url": "https://cdn.shopify.com/s/files/1/1030/1826/6998/files/1635936192-73896800.jpg?v=1794443860",
+   "source_page_url": "https://stompbox.co.uk/products/boss-rc-5-loop-station-guitar-effect-pedal",
+   "source": "OPEN_GRAPH",
    "additional_urls": [],
-   "retrieved_at": "2026-11-22T20:02:47.268629Z",
-   "note": "Page returned HTTP 404"
+   "retrieved_at": "2026-12-01T04:57:21.017291Z",
+   "note": "Catalogue product URL https://stompbox.co.uk/product/boss-rc-5-loop-station-guitar-pedal/ returned HTTP 404; corrected to the live Stompbox page, identified by Stompbox site search (only RC-5 result; page title identical to the catalogue product name). Catalogue workbook unchanged."
+  },
+  "SB-002": {
+   "status": "FOUND",
+   "url": "https://cdn.shopify.com/s/files/1/1030/1826/6998/files/1583509638-99409400.jpg?v=1794443898",
+   "source_page_url": "https://stompbox.co.uk/products/keeley-ke-eccos-eccos-neo-vintage-tape-delay-looper-pedal",
+   "source": "OPEN_GRAPH",
+   "additional_urls": [],
+   "retrieved_at": "2026-12-01T04:52:43.773421Z",
+   "note": null
+  },
+  "SB-003": {
+   "status": "FOUND",
+   "url": "https://cdn.shopify.com/s/files/1/1030/1826/6998/files/1694618126-00417500.jpg?v=1794443799",
+   "source_page_url": "https://stompbox.co.uk/products/mooer-micro-looper-ii-guitar-effects-pedal",
+   "source": "OPEN_GRAPH",
+   "additional_urls": [],
+   "retrieved_at": "2026-12-01T04:52:43.774607Z",
+   "note": null
+  },
+  "SB-004": {
+   "status": "FOUND",
+   "url": "https://cdn.shopify.com/s/files/1/1030/1826/6998/files/173469UK_CO2.jpg?v=1794443423",
+   "source_page_url": "https://stompbox.co.uk/products/nux-dual-loop-stereo-looper-guitar-effects-pedal",
+   "source": "OPEN_GRAPH",
+   "additional_urls": [],
+   "retrieved_at": "2026-12-01T04:52:43.775821Z",
+   "note": null
+  },
+  "SB-005": {
+   "status": "FOUND",
+   "url": "https://cdn.shopify.com/s/files/1/1030/1826/6998/files/Image_Editor-2025-08-29T102919.461.png?v=1794443656",
+   "source_page_url": "https://stompbox.co.uk/products/nux-hook-drum-and-looper-guitar-effects-pedal",
+   "source": "OPEN_GRAPH",
+   "additional_urls": [],
+   "retrieved_at": "2026-12-01T04:52:45.952033Z",
+   "note": null
+  },
+  "SB-006": {
+   "status": "FOUND",
+   "url": "https://cdn.shopify.com/s/files/1/1030/1826/6998/files/1689433113-36254300.jpg?v=1794443874",
+   "source_page_url": "https://stompbox.co.uk/products/nux-jtc-pro-drum-and-loop-pro-dual-guitar-effects-pedal",
+   "source": "OPEN_GRAPH",
+   "additional_urls": [],
+   "retrieved_at": "2026-12-01T04:52:46.998939Z",
+   "note": null
+  },
+  "SB-007": {
+   "status": "FOUND",
+   "url": "https://cdn.shopify.com/s/files/1/1030/1826/6998/files/1697280679-33298800.jpg?v=1794443785",
+   "source_page_url": "https://stompbox.co.uk/products/nux-loop-core-stereo-looper-guitar-effects-pedal",
+   "source": "OPEN_GRAPH",
+   "additional_urls": [],
+   "retrieved_at": "2026-12-01T04:52:47.859039Z",
+   "note": null
+  },
+  "SB-008": {
+   "status": "FOUND",
+   "url": "https://cdn.shopify.com/s/files/1/1030/1826/6998/files/1691831945-45888400.jpg?v=1794443834",
+   "source_page_url": "https://stompbox.co.uk/products/yuer-xs-04-looper-and-drum-machine-guitar-effects-pedal",
+   "source": "OPEN_GRAPH",
+   "additional_urls": [],
+   "retrieved_at": "2026-12-01T04:52:47.915319Z",
+   "note": null
+  },
+  "SB-009": {
+   "status": "FOUND",
+   "url": "https://cdn.shopify.com/s/files/1/1030/1826/6998/files/square-image-2026-11-25T145324.225.jpg?v=1795618429",
+   "source_page_url": "https://stompbox.co.uk/products/boss-ch-1-super-chorus-guitar-effect-pedal",
+   "source": "OPEN_GRAPH",
+   "additional_urls": [],
+   "retrieved_at": "2026-12-01T04:52:49.996587Z",
+   "note": null
+  },
+  "SB-010": {
+   "status": "FOUND",
+   "url": "https://cdn.shopify.com/s/files/1/1030/1826/6998/files/s-l1600-8.webp?v=1794443976",
+   "source_page_url": "https://stompbox.co.uk/products/earthquaker-devices-aurelius-tri-voice-chorus-vibrato-rotary-guitar-effects-pedal-2",
+   "source": "OPEN_GRAPH",
+   "additional_urls": [],
+   "retrieved_at": "2026-12-01T04:52:50.988854Z",
+   "note": null
+  },
+  "SB-011": {
+   "status": "FOUND",
+   "url": "https://cdn.shopify.com/s/files/1/1030/1826/6998/files/1689763459-37133200.png?v=1794443866",
+   "source_page_url": "https://stompbox.co.uk/products/jhs-3-series-chorus-guitar-effects-pedal",
+   "source": "OPEN_GRAPH",
+   "additional_urls": [],
+   "retrieved_at": "2026-12-01T04:52:51.519461Z",
+   "note": null
+  },
+  "SB-012": {
+   "status": "FOUND",
+   "url": "https://cdn.shopify.com/s/files/1/1030/1826/6998/files/Keeley-Electronics-New-Rotary-Guitar-Effect-Pedal-001-Front-scaled_jpg.webp?v=1794443756",
+   "source_page_url": "https://stompbox.co.uk/products/keeley-rotary-chorus-guitar-effects-pedal",
+   "source": "OPEN_GRAPH",
+   "additional_urls": [],
+   "retrieved_at": "2026-12-01T04:52:52.162924Z",
+   "note": null
+  },
+  "SB-013": {
+   "status": "FOUND",
+   "url": "https://cdn.shopify.com/s/files/1/1030/1826/6998/files/1419692247-98235100.jpg?v=1794443502",
+   "source_page_url": "https://stompbox.co.uk/products/mooer-audio-ensemble-king-analogue-chorus-effect-pedal",
+   "source": "OPEN_GRAPH",
+   "additional_urls": [],
+   "retrieved_at": "2026-12-01T04:52:54.026524Z",
+   "note": null
+  },
+  "SB-014": {
+   "status": "FOUND",
+   "url": "https://cdn.shopify.com/s/files/1/1030/1826/6998/files/1651919282-40636600_bb663c01-d6d5-48d8-a945-2ea8b76fdef5.jpg?v=1795003981",
+   "source_page_url": "https://stompbox.co.uk/products/mooer-audio-mod-factory-mk-ii-multi-modulation-pedal",
+   "source": "OPEN_GRAPH",
+   "additional_urls": [],
+   "retrieved_at": "2026-12-01T04:52:55.115523Z",
+   "note": null
+  },
+  "SB-015": {
+   "status": "FOUND",
+   "url": "https://cdn.shopify.com/s/files/1/1030/1826/6998/files/square-image-2026-11-18T135612.865.jpg?v=1795010216",
+   "source_page_url": "https://stompbox.co.uk/products/mooer-audio-soul-shiver-multi-modulation-pedal",
+   "source": "OPEN_GRAPH",
+   "additional_urls": [],
+   "retrieved_at": "2026-12-01T04:52:55.676753Z",
+   "note": null
+  },
+  "SB-016": {
+   "status": "FOUND",
+   "url": "https://cdn.shopify.com/s/files/1/1030/1826/6998/files/FRONT_KT-15FX.webp?v=1794444035",
+   "source_page_url": "https://stompbox.co.uk/products/ashdown-kt-15fx-combo-electric-guitar-amplifier-15-watts",
+   "source": "OPEN_GRAPH",
+   "additional_urls": [],
+   "retrieved_at": "2026-12-01T04:52:56.750257Z",
+   "note": null
   },
   "SB-017": {
    "status": "FOUND",
@@ -18,6 +153,96 @@
    "source": "OPEN_GRAPH",
    "additional_urls": [],
    "retrieved_at": "2026-11-22T20:02:47.297608Z",
+   "note": null
+  },
+  "SB-018": {
+   "status": "FOUND",
+   "url": "https://cdn.shopify.com/s/files/1/1030/1826/6998/files/ARTIST-FR-SPECIAL-Whiteshots-Front-e1765808523254.jpg?v=1794443604",
+   "source_page_url": "https://stompbox.co.uk/products/blackstar-artist-fr-special-frfr-guitar-amplifier-cabinet-1x12-100-watts",
+   "source": "OPEN_GRAPH",
+   "additional_urls": [],
+   "retrieved_at": "2026-12-01T04:52:58.114359Z",
+   "note": null
+  },
+  "SB-019": {
+   "status": "FOUND",
+   "url": "https://cdn.shopify.com/s/files/1/1030/1826/6998/files/square-image-2026-05-19T155650.715.jpg?v=1794443295",
+   "source_page_url": "https://stompbox.co.uk/products/blackstar-fly-3-lt-mini-electric-guitar-amplifier-3-watts",
+   "source": "OPEN_GRAPH",
+   "additional_urls": [],
+   "retrieved_at": "2026-12-01T04:52:58.568771Z",
+   "note": null
+  },
+  "SB-020": {
+   "status": "FOUND",
+   "url": "https://cdn.shopify.com/s/files/1/1030/1826/6998/files/Image_Editor-2025-10-08T102449.937.png?v=1794443605",
+   "source_page_url": "https://stompbox.co.uk/products/nux-mp-2-mighty-plug-guitar-headphone-amplifier-effects-amp-models",
+   "source": "OPEN_GRAPH",
+   "additional_urls": [],
+   "retrieved_at": "2026-12-01T04:52:59.696973Z",
+   "note": null
+  },
+  "SB-021": {
+   "status": "FOUND",
+   "url": "https://cdn.shopify.com/s/files/1/1030/1826/6998/files/1708530631-21651900.png?v=1794443684",
+   "source_page_url": "https://stompbox.co.uk/products/cort-g250-se-electric-guitar-vivid-burgundy",
+   "source": "OPEN_GRAPH",
+   "additional_urls": [],
+   "retrieved_at": "2026-12-01T04:53:00.570411Z",
+   "note": null
+  },
+  "SB-022": {
+   "status": "FOUND",
+   "url": "https://cdn.shopify.com/s/files/1/1030/1826/6998/files/12113921Z6tJm1X7.jpg?v=1794677941",
+   "source_page_url": "https://stompbox.co.uk/products/cort-g290-modern-electric-guitar-pale-graphite",
+   "source": "OPEN_GRAPH",
+   "additional_urls": [],
+   "retrieved_at": "2026-12-01T04:53:01.972006Z",
+   "note": null
+  },
+  "SB-023": {
+   "status": "FOUND",
+   "url": "https://cdn.shopify.com/s/files/1/1030/1826/6998/files/1648654472-04671700.jpg?v=1794443673",
+   "source_page_url": "https://stompbox.co.uk/products/cort-kx307ms-open-pore-black-7-string-multi-scale-electric-guitar",
+   "source": "OPEN_GRAPH",
+   "additional_urls": [],
+   "retrieved_at": "2026-12-01T04:53:02.999888Z",
+   "note": null
+  },
+  "SB-024": {
+   "status": "FOUND",
+   "url": "https://cdn.shopify.com/s/files/1/1030/1826/6998/files/5115414ui2YHyMH.jpg?v=1794443285",
+   "source_page_url": "https://stompbox.co.uk/products/epiphone-futura-sg-custom-electric-guitar-midnight-ember-shift",
+   "source": "OPEN_GRAPH",
+   "additional_urls": [],
+   "retrieved_at": "2026-12-01T04:53:03.818788Z",
+   "note": null
+  },
+  "SB-025": {
+   "status": "FOUND",
+   "url": "https://cdn.shopify.com/s/files/1/1030/1826/6998/files/6133953Tbn14aYe.jpg?v=1794444105",
+   "source_page_url": "https://stompbox.co.uk/products/epiphone-igc-1959-les-paul-standard-electric-guitar-golden-poppy-burst",
+   "source": "OPEN_GRAPH",
+   "additional_urls": [],
+   "retrieved_at": "2026-12-01T04:53:04.840877Z",
+   "note": null
+  },
+  "SB-026": {
+   "status": "FOUND",
+   "url": "https://cdn.shopify.com/s/files/1/1030/1826/6998/files/9181052VK9r0iCZ.png?v=1794443499",
+   "source_page_url": "https://stompbox.co.uk/products/epiphone-igc-1964-sg-standard-reissue-electric-guitar-with-maestro-vibrola-cherry-red",
+   "source": "OPEN_GRAPH",
+   "additional_urls": [],
+   "retrieved_at": "2026-12-01T04:53:05.554042Z",
+   "note": null
+  },
+  "SB-027": {
+   "status": "FOUND",
+   "url": "https://cdn.shopify.com/s/files/1/1030/1826/6998/files/7175935tHzYR4ID.jpg?v=1794444108",
+   "source_page_url": "https://stompbox.co.uk/products/epiphone-les-paul-special-double-cut-cherry-red-electric-guitar",
+   "source": "OPEN_GRAPH",
+   "additional_urls": [],
+   "retrieved_at": "2026-12-01T04:53:06.656549Z",
    "note": null
   },
   "SB-028": {
@@ -29,6 +254,15 @@
    "retrieved_at": "2026-11-22T20:02:47.300837Z",
    "note": null
   },
+  "SB-029": {
+   "status": "FOUND",
+   "url": "https://cdn.shopify.com/s/files/1/1030/1826/6998/files/19112719dXMAR7KL.jpg?v=1794444050",
+   "source_page_url": "https://stompbox.co.uk/products/ashdown-roasted-capri-bass-guitar-ice-blue",
+   "source": "OPEN_GRAPH",
+   "additional_urls": [],
+   "retrieved_at": "2026-12-01T04:53:08.056531Z",
+   "note": null
+  },
   "SB-030": {
    "status": "FOUND",
    "url": "https://cdn.shopify.com/s/files/1/1030/1826/6998/files/1910572k7AnGH5A.jpg?v=1794444048",
@@ -38,6 +272,537 @@
    "retrieved_at": "2026-11-22T20:02:47.302713Z",
    "note": null
   },
+  "SB-031": {
+   "status": "FOUND",
+   "url": "https://cdn.shopify.com/s/files/1/1030/1826/6998/files/191151TV1ezAAY.jpg?v=1794444048",
+   "source_page_url": "https://stompbox.co.uk/products/ashdown-saint-avant-bass-guitar-lambo-metallic-blue-pre-order-only",
+   "source": "OPEN_GRAPH",
+   "additional_urls": [],
+   "retrieved_at": "2026-12-01T04:53:08.810204Z",
+   "note": null
+  },
+  "SB-032": {
+   "status": "FOUND",
+   "url": "https://cdn.shopify.com/s/files/1/1030/1826/6998/files/14105618OCFCGZYa.png?v=1794443403",
+   "source_page_url": "https://stompbox.co.uk/products/cort-b5-element-5-string-bass-guitar-open-pore-trans-black",
+   "source": "OPEN_GRAPH",
+   "additional_urls": [],
+   "retrieved_at": "2026-12-01T04:53:09.608385Z",
+   "note": null
+  },
+  "SB-033": {
+   "status": "FOUND",
+   "url": "https://cdn.shopify.com/s/files/1/1030/1826/6998/files/1673953179-48935700.png?v=1794443421",
+   "source_page_url": "https://stompbox.co.uk/products/fender-gold-foil-jazz-bass-in-sonic-blue-with-deluxe-gig-bag",
+   "source": "OPEN_GRAPH",
+   "additional_urls": [],
+   "retrieved_at": "2026-12-01T04:53:10.758538Z",
+   "note": null
+  },
+  "SB-034": {
+   "status": "FOUND",
+   "url": "https://cdn.shopify.com/s/files/1/1030/1826/6998/files/1720604649-11326100.jpg?v=1794444048",
+   "source_page_url": "https://stompbox.co.uk/products/hofner-ignition-violin-bass-guitar",
+   "source": "OPEN_GRAPH",
+   "additional_urls": [],
+   "retrieved_at": "2026-12-01T04:53:11.749037Z",
+   "note": null
+  },
+  "SB-035": {
+   "status": "FOUND",
+   "url": "https://cdn.shopify.com/s/files/1/1030/1826/6998/files/3118188GIbCdjK3.jpg?v=1794444101",
+   "source_page_url": "https://stompbox.co.uk/products/ibanez-btb-705lm-bass-guitar-blue",
+   "source": "OPEN_GRAPH",
+   "additional_urls": [],
+   "retrieved_at": "2026-12-01T04:53:12.805911Z",
+   "note": null
+  },
+  "SB-036": {
+   "status": "FOUND",
+   "url": "https://cdn.shopify.com/s/files/1/1030/1826/6998/files/1633777822-70903100.jpg?v=1794443735",
+   "source_page_url": "https://stompbox.co.uk/products/jackson-x-series-spectra-bass-sbxm-iv-maple-fingerboard-snow-white",
+   "source": "OPEN_GRAPH",
+   "additional_urls": [],
+   "retrieved_at": "2026-12-01T04:53:14.277809Z",
+   "note": null
+  },
+  "SB-037": {
+   "status": "FOUND",
+   "url": "https://cdn.shopify.com/s/files/1/1030/1826/6998/files/23172027jq8MIeG.png?v=1794443661",
+   "source_page_url": "https://stompbox.co.uk/products/aria-209n-solid-spruce-top-acoustic-guitar-natural",
+   "source": "OPEN_GRAPH",
+   "additional_urls": [],
+   "retrieved_at": "2026-12-01T04:53:14.864010Z",
+   "note": null
+  },
+  "SB-038": {
+   "status": "FOUND",
+   "url": "https://cdn.shopify.com/s/files/1/1030/1826/6998/files/8161323OCAvDcIW.jpg?v=1794443603",
+   "source_page_url": "https://stompbox.co.uk/products/blackstar-carry-on-mini-3-4-size-acoustic-travel-guitar-natural",
+   "source": "OPEN_GRAPH",
+   "additional_urls": [],
+   "retrieved_at": "2026-12-01T04:53:15.778226Z",
+   "note": null
+  },
+  "SB-039": {
+   "status": "FOUND",
+   "url": "https://cdn.shopify.com/s/files/1/1030/1826/6998/files/1724170226-14115400.png?v=1794443515",
+   "source_page_url": "https://stompbox.co.uk/products/bromo-baa2-appalachia-series-grand-auditorium-acoustic-guitar-natural",
+   "source": "OPEN_GRAPH",
+   "additional_urls": [],
+   "retrieved_at": "2026-12-01T04:53:16.902756Z",
+   "note": null
+  },
+  "SB-040": {
+   "status": "FOUND",
+   "url": "https://cdn.shopify.com/s/files/1/1030/1826/6998/files/17175648ESW2MFQW.jpg?v=1794443742",
+   "source_page_url": "https://stompbox.co.uk/products/bromo-baa2ce-appalachia-series-grand-auditorium-electro-acoustic-guitar-natural",
+   "source": "OPEN_GRAPH",
+   "additional_urls": [],
+   "retrieved_at": "2026-12-01T04:53:17.942117Z",
+   "note": null
+  },
+  "SB-041": {
+   "status": "FOUND",
+   "url": "https://cdn.shopify.com/s/files/1/1030/1826/6998/files/512352bMzACROO.png?v=1794677946",
+   "source_page_url": "https://stompbox.co.uk/products/bromo-ban2ce-denali-grand-auditorium-solid-top-electro-acoustic-guitar",
+   "source": "OPEN_GRAPH",
+   "additional_urls": [],
+   "retrieved_at": "2026-12-01T04:53:19.060793Z",
+   "note": null
+  },
+  "SB-042": {
+   "status": "FOUND",
+   "url": "https://cdn.shopify.com/s/files/1/1030/1826/6998/files/18122550bb8YCJ4E.png?v=1794443738",
+   "source_page_url": "https://stompbox.co.uk/products/bromo-bar6e-rocky-mountain-parlour-all-solid-electro-acoustic-guitar",
+   "source": "OPEN_GRAPH",
+   "additional_urls": [],
+   "retrieved_at": "2026-12-01T04:53:21.505550Z",
+   "note": null
+  },
+  "SB-043": {
+   "status": "FOUND",
+   "url": "https://cdn.shopify.com/s/files/1/1030/1826/6998/files/19174448Jx5IJFnw.png?v=1794443392",
+   "source_page_url": "https://stompbox.co.uk/products/bromo-bat2mce-tahoma-series-solid-top-hillside-auditorium-electro-acoustic-guitar-natural-mahogany",
+   "source": "OPEN_GRAPH",
+   "additional_urls": [],
+   "retrieved_at": "2026-12-01T04:53:21.890646Z",
+   "note": null
+  },
+  "SB-044": {
+   "status": "INVALID",
+   "url": "https://cdn.shopify.com/s/files/1/1030/1826/6998/files/2124359UyHeQKS1-1.jpg?v=1794444060",
+   "source_page_url": "https://stompbox.co.uk/products/bromo-tahoma-series-electro-acoustic-guitar-hillside-cutaway-spruce-top-left-handed",
+   "source": "OPEN_GRAPH",
+   "additional_urls": [],
+   "retrieved_at": "2026-12-01T04:53:22.920122Z",
+   "note": "Variant mismatch (handedness): the product is left-handed, but the page's primary image and all three other gallery images on the Stompbox page appear to show a right-handed guitar (cutaway on the treble side in right-handed orientation; compared with the right-handed SB-043 and the left-handed SB-028 images). Not shown; URL kept for traceability. Manual visual review, 1 Dec 2026."
+  },
+  "SB-045": {
+   "status": "FOUND",
+   "url": "https://cdn.shopify.com/s/files/1/1030/1826/6998/files/15155758ECeNiBqD.png?v=1794677940",
+   "source_page_url": "https://stompbox.co.uk/products/cort-exotic-ga-walnut-solid-top-electro-acoustic-guitar-sunburst",
+   "source": "OPEN_GRAPH",
+   "additional_urls": [],
+   "retrieved_at": "2026-12-01T04:53:23.911785Z",
+   "note": null
+  },
+  "SB-046": {
+   "status": "FOUND",
+   "url": "https://cdn.shopify.com/s/files/1/1030/1826/6998/files/cropped-image-1.png?v=1794443827",
+   "source_page_url": "https://stompbox.co.uk/products/blackstar-st-james-50-6l6-valve-guitar-amplifier-head-2x12-cabinet-black",
+   "source": "OPEN_GRAPH",
+   "additional_urls": [],
+   "retrieved_at": "2026-12-01T04:53:24.512407Z",
+   "note": null
+  },
+  "SB-047": {
+   "status": "FOUND",
+   "url": "https://cdn.shopify.com/s/files/1/1030/1826/6998/files/ST-JAMES-50-6L6-HEAD-FRONT.jpg?v=1794443833",
+   "source_page_url": "https://stompbox.co.uk/products/blackstar-st-james-50-6l6-valve-guitar-amplifier-head-50-watts",
+   "source": "OPEN_GRAPH",
+   "additional_urls": [],
+   "retrieved_at": "2026-12-01T04:53:25.518555Z",
+   "note": null
+  },
+  "SB-048": {
+   "status": "FOUND",
+   "url": "https://cdn.shopify.com/s/files/1/1030/1826/6998/files/PulzeMini_Front_Bright_Hi_V01_250714_1024x1024_f1c885b8-a43a-4556-ac31-a66cb871ccbf.webp?v=1794443441",
+   "source_page_url": "https://stompbox.co.uk/products/hotone-pulze-mini-bluetooth-modelling-mini-electric-guitar-amplifier",
+   "source": "OPEN_GRAPH",
+   "additional_urls": [],
+   "retrieved_at": "2026-12-01T04:53:27.162331Z",
+   "note": null
+  },
+  "SB-049": {
+   "status": "FOUND",
+   "url": "https://cdn.shopify.com/s/files/1/1030/1826/6998/files/Image_Editor-2025-05-28T114643.687.jpg?v=1794443762",
+   "source_page_url": "https://stompbox.co.uk/products/nux-mighty-20-mkii-electric-guitar-amplifier-with-bluetooth-20-watts",
+   "source": "OPEN_GRAPH",
+   "additional_urls": [],
+   "retrieved_at": "2026-12-01T04:53:27.675439Z",
+   "note": null
+  },
+  "SB-050": {
+   "status": "FOUND",
+   "url": "https://cdn.shopify.com/s/files/1/1030/1826/6998/files/1642505509-08215300.jpg?v=1794443711",
+   "source_page_url": "https://stompbox.co.uk/products/boss-hm-2w-waza-craft-heavy-metal-distortion-guitar-effects-pedal",
+   "source": "OPEN_GRAPH",
+   "additional_urls": [],
+   "retrieved_at": "2026-12-01T04:53:28.799977Z",
+   "note": null
+  },
+  "SB-051": {
+   "status": "FOUND",
+   "url": "https://cdn.shopify.com/s/files/1/1030/1826/6998/files/1671025052-48267200.jpg?v=1794443431",
+   "source_page_url": "https://stompbox.co.uk/products/darkglass-microtubes-b1k-cmos-bass-overdrive-guitar-effects-pedal",
+   "source": "OPEN_GRAPH",
+   "additional_urls": [],
+   "retrieved_at": "2026-12-01T04:53:30.123046Z",
+   "note": null
+  },
+  "SB-052": {
+   "status": "FOUND",
+   "url": "https://cdn.shopify.com/s/files/1/1030/1826/6998/files/BM_gal_01.jpg?v=1794443437",
+   "source_page_url": "https://stompbox.co.uk/products/dod-badder-monkey-overdrive-guitar-effects-pedal",
+   "source": "OPEN_GRAPH",
+   "additional_urls": [],
+   "retrieved_at": "2026-12-01T04:53:30.904309Z",
+   "note": null
+  },
+  "SB-053": {
+   "status": "FOUND",
+   "url": "https://cdn.shopify.com/s/files/1/1030/1826/6998/files/250x-product-gal-1.jpg?v=1794443590",
+   "source_page_url": "https://stompbox.co.uk/products/dod-od250-x-10th-edition-overdrive-preamp-guitar-effects-pedal",
+   "source": "OPEN_GRAPH",
+   "additional_urls": [],
+   "retrieved_at": "2026-12-01T04:53:32.433008Z",
+   "note": null
+  },
+  "SB-054": {
+   "status": "FOUND",
+   "url": "https://cdn.shopify.com/s/files/1/1030/1826/6998/files/s-l1600-5.webp?v=1794443404",
+   "source_page_url": "https://stompbox.co.uk/products/earthquaker-devices-white-light-limited-edition-reissue-overdrive-guitar-effects-pedal-2",
+   "source": "OPEN_GRAPH",
+   "additional_urls": [],
+   "retrieved_at": "2026-12-01T04:53:33.337352Z",
+   "note": null
+  },
+  "SB-055": {
+   "status": "FOUND",
+   "url": "https://cdn.shopify.com/s/files/1/1030/1826/6998/files/1482165605-38409800.jpg?v=1794443444",
+   "source_page_url": "https://stompbox.co.uk/products/emma-electronic-omp-1-onomatopoeia-booster-overdrive-pedal",
+   "source": "OPEN_GRAPH",
+   "additional_urls": [],
+   "retrieved_at": "2026-12-01T04:53:33.885732Z",
+   "note": null
+  },
+  "SB-056": {
+   "status": "FOUND",
+   "url": "https://cdn.shopify.com/s/files/1/1030/1826/6998/files/1698769089-35793900.png?v=1794443765",
+   "source_page_url": "https://stompbox.co.uk/products/fender-full-moon-distortion-guitar-effects-pedal",
+   "source": "OPEN_GRAPH",
+   "additional_urls": [],
+   "retrieved_at": "2026-12-01T04:53:34.969202Z",
+   "note": null
+  },
+  "SB-057": {
+   "status": "FOUND",
+   "url": "https://cdn.shopify.com/s/files/1/1030/1826/6998/files/formula_b_super_plexi_v2_vertical_jpg-100280-312x400-1.jpg?v=1794443645",
+   "source_page_url": "https://stompbox.co.uk/products/formula-b-super-plexi-overdrive-guitar-effects-pedal",
+   "source": "OPEN_GRAPH",
+   "additional_urls": [],
+   "retrieved_at": "2026-12-01T04:53:35.973747Z",
+   "note": null
+  },
+  "SB-058": {
+   "status": "FOUND",
+   "url": "https://cdn.shopify.com/s/files/1/1030/1826/6998/files/1693385577-85605700.jpg?v=1794443802",
+   "source_page_url": "https://stompbox.co.uk/products/jackson-audio-golden-boy-mini-joey-landreth-transparent-overdrive-guitar-effects-pedal",
+   "source": "OPEN_GRAPH",
+   "additional_urls": [],
+   "retrieved_at": "2026-12-01T04:53:36.954628Z",
+   "note": null
+  },
+  "SB-059": {
+   "status": "FOUND",
+   "url": "https://cdn.shopify.com/s/files/1/1030/1826/6998/files/1689778987-12912800.png?v=1794443858",
+   "source_page_url": "https://stompbox.co.uk/products/jhs-packrat-distortion-guitar-effects-pedal",
+   "source": "OPEN_GRAPH",
+   "additional_urls": [],
+   "retrieved_at": "2026-12-01T04:53:37.892896Z",
+   "note": null
+  },
+  "SB-060": {
+   "status": "FOUND",
+   "url": "https://cdn.shopify.com/s/files/1/1030/1826/6998/files/square-image-2026-11-25T143716.900.jpg?v=1795617457",
+   "source_page_url": "https://stompbox.co.uk/products/boss-fz-5-fuzz-guitar-effects-pedal",
+   "source": "OPEN_GRAPH",
+   "additional_urls": [],
+   "retrieved_at": "2026-12-01T04:53:39.960949Z",
+   "note": null
+  },
+  "SB-061": {
+   "status": "FOUND",
+   "url": "https://cdn.shopify.com/s/files/1/1030/1826/6998/files/square-image-2025-12-05T134117.944.jpg?v=1794443512",
+   "source_page_url": "https://stompbox.co.uk/products/earthquaker-devices-limited-edition-rancho-de-la-luna-dirt-transmitter-fuzz-guitar-effects-pedal",
+   "source": "OPEN_GRAPH",
+   "additional_urls": [],
+   "retrieved_at": "2026-12-01T04:53:40.028795Z",
+   "note": null
+  },
+  "SB-062": {
+   "status": "FOUND",
+   "url": "https://cdn.shopify.com/s/files/1/1030/1826/6998/files/square-image-2026-02-21T165601.464.jpg?v=1794443644",
+   "source_page_url": "https://stompbox.co.uk/products/fender-x-hello-kitty-pink-fuzz-guitar-effects-pedal-black",
+   "source": "OPEN_GRAPH",
+   "additional_urls": [],
+   "retrieved_at": "2026-12-01T04:53:41.260984Z",
+   "note": null
+  },
+  "SB-063": {
+   "status": "FOUND",
+   "url": "https://cdn.shopify.com/s/files/1/1030/1826/6998/files/1689770469-65052700.png?v=1794443864",
+   "source_page_url": "https://stompbox.co.uk/products/jhs-3-series-fuzz-guitar-effects-pedal",
+   "source": "OPEN_GRAPH",
+   "additional_urls": [],
+   "retrieved_at": "2026-12-01T04:53:41.788747Z",
+   "note": null
+  },
+  "SB-064": {
+   "status": "FOUND",
+   "url": "https://cdn.shopify.com/s/files/1/1030/1826/6998/files/1689782294-16899600.png?v=1794443854",
+   "source_page_url": "https://stompbox.co.uk/products/jhs-muffuletta-fuzz-guitar-effects-pedal",
+   "source": "OPEN_GRAPH",
+   "additional_urls": [],
+   "retrieved_at": "2026-12-01T04:53:43.265057Z",
+   "note": null
+  },
+  "SB-065": {
+   "status": "FOUND",
+   "url": "https://cdn.shopify.com/s/files/1/1030/1826/6998/files/1547296587-18717300.png?v=1794444005",
+   "source_page_url": "https://stompbox.co.uk/products/earthquaker-devices-dispatch-master-delay-reverb-v3",
+   "source": "OPEN_GRAPH",
+   "additional_urls": [],
+   "retrieved_at": "2026-12-01T04:53:43.909175Z",
+   "note": null
+  },
+  "SB-066": {
+   "status": "FOUND",
+   "url": "https://cdn.shopify.com/s/files/1/1030/1826/6998/files/1659444805-65277700.jpg?v=1794443520",
+   "source_page_url": "https://stompbox.co.uk/products/earthquaker-devices-limited-edition-ghost-echo-effects-pedal-by-brain-dead",
+   "source": "OPEN_GRAPH",
+   "additional_urls": [],
+   "retrieved_at": "2026-12-01T04:53:45.090975Z",
+   "note": null
+  },
+  "SB-067": {
+   "status": "FOUND",
+   "url": "https://cdn.shopify.com/s/files/1/1030/1826/6998/files/250630444769008f.jpg?v=1794443686",
+   "source_page_url": "https://stompbox.co.uk/products/hotone-verbera-convolution-reverb-guitar-effects-pedal",
+   "source": "OPEN_GRAPH",
+   "additional_urls": [],
+   "retrieved_at": "2026-12-01T04:53:45.939601Z",
+   "note": null
+  },
+  "SB-068": {
+   "status": "FOUND",
+   "url": "https://cdn.shopify.com/s/files/1/1030/1826/6998/files/1689758982-93159000.png?v=1794443871",
+   "source_page_url": "https://stompbox.co.uk/products/jhs-3-series-hall-reverb-guitar-effects-pedal",
+   "source": "OPEN_GRAPH",
+   "additional_urls": [],
+   "retrieved_at": "2026-12-01T04:53:47.080440Z",
+   "note": null
+  },
+  "SB-069": {
+   "status": "FOUND",
+   "url": "https://cdn.shopify.com/s/files/1/1030/1826/6998/files/1689762983-54056000.png?v=1794443867",
+   "source_page_url": "https://stompbox.co.uk/products/jhs-3-series-reverb-guitar-effects-pedal",
+   "source": "OPEN_GRAPH",
+   "additional_urls": [],
+   "retrieved_at": "2026-12-01T04:53:47.774664Z",
+   "note": null
+  },
+  "SB-070": {
+   "status": "FOUND",
+   "url": "https://cdn.shopify.com/s/files/1/1030/1826/6998/files/1583496829-22656600.jpg?v=1794443900",
+   "source_page_url": "https://stompbox.co.uk/products/keeley-caverns-delay-reverb-v2-effect-pedal",
+   "source": "OPEN_GRAPH",
+   "additional_urls": [],
+   "retrieved_at": "2026-12-01T04:53:49.131983Z",
+   "note": null
+  },
+  "SB-071": {
+   "status": "FOUND",
+   "url": "https://cdn.shopify.com/s/files/1/1030/1826/6998/files/6a71ea3f-11a0-4b56-ab10-8fe48ed5873e.jpg?v=1794999922",
+   "source_page_url": "https://stompbox.co.uk/products/mooer-audio-sky-verb-digital-reverb-pedal",
+   "source": "OPEN_GRAPH",
+   "additional_urls": [],
+   "retrieved_at": "2026-12-01T04:53:50.576633Z",
+   "note": null
+  },
+  "SB-072": {
+   "status": "FOUND",
+   "url": "https://cdn.shopify.com/s/files/1/1030/1826/6998/files/1601301401-90519600.jpg?v=1794443861",
+   "source_page_url": "https://stompbox.co.uk/products/boss-oc-5-octave-guitar-effect-pedal-with-vintage-and-polyphonic-modes",
+   "source": "OPEN_GRAPH",
+   "additional_urls": [],
+   "retrieved_at": "2026-12-01T04:53:51.002070Z",
+   "note": null
+  },
+  "SB-073": {
+   "status": "FOUND",
+   "url": "https://cdn.shopify.com/s/files/1/1030/1826/6998/files/N_digi-hammeron-product-gal-1.jpg?v=1794443494",
+   "source_page_url": "https://stompbox.co.uk/products/digitech-hammeron-pitch-shifter-guitar-effects-pedal",
+   "source": "OPEN_GRAPH",
+   "additional_urls": [],
+   "retrieved_at": "2026-12-01T04:53:52.328433Z",
+   "note": null
+  },
+  "SB-074": {
+   "status": "FOUND",
+   "url": "https://cdn.shopify.com/s/files/1/1030/1826/6998/files/digi-mononeon-product-gal-1.jpg?v=1794443545",
+   "source_page_url": "https://stompbox.co.uk/products/digitech-mononeon-signature-whammy-guitar-effects-pedal",
+   "source": "OPEN_GRAPH",
+   "additional_urls": [],
+   "retrieved_at": "2026-12-01T04:53:53.140050Z",
+   "note": null
+  },
+  "SB-075": {
+   "status": "FOUND",
+   "url": "https://cdn.shopify.com/s/files/1/1030/1826/6998/files/1657293696-51131300.jpg?v=1794443536",
+   "source_page_url": "https://stompbox.co.uk/products/digitech-whammy-dt-drop-tune-classic-pitch-shift-effect-pedal",
+   "source": "OPEN_GRAPH",
+   "additional_urls": [],
+   "retrieved_at": "2026-12-01T04:53:53.740729Z",
+   "note": null
+  },
+  "SB-076": {
+   "status": "FOUND",
+   "url": "https://cdn.shopify.com/s/files/1/1030/1826/6998/files/1676736106-30674600.jpg?v=1794443388",
+   "source_page_url": "https://stompbox.co.uk/products/dod-meatbox-subharmonic-synthesizer-guitar-effects-pedal",
+   "source": "OPEN_GRAPH",
+   "additional_urls": [],
+   "retrieved_at": "2026-12-01T04:53:55.107887Z",
+   "note": null
+  },
+  "SB-077": {
+   "status": "FOUND",
+   "url": "https://cdn.shopify.com/s/files/1/1030/1826/6998/files/c7b3db6c-f706-4942-8ec6-261a74eb9aec.webp?v=1794997701",
+   "source_page_url": "https://stompbox.co.uk/products/mooer-pitch-step-pitch-shifter-and-harmonizer-guitar-effects-pedal",
+   "source": "OPEN_GRAPH",
+   "additional_urls": [],
+   "retrieved_at": "2026-12-01T04:53:56.661466Z",
+   "note": null
+  },
+  "SB-078": {
+   "status": "FOUND",
+   "url": "https://cdn.shopify.com/s/files/1/1030/1826/6998/files/moc4_1.jpg?v=1794443638",
+   "source_page_url": "https://stompbox.co.uk/products/mooer-purer-octave-guitar-effects-pedal",
+   "source": "OPEN_GRAPH",
+   "additional_urls": [],
+   "retrieved_at": "2026-12-01T04:53:57.373649Z",
+   "note": null
+  },
+  "SB-079": {
+   "status": "FOUND",
+   "url": "https://cdn.shopify.com/s/files/1/1030/1826/6998/files/IDX-FLOOR-ONE-Whiteshot-Top-e1765813931162.jpg?v=1794443598",
+   "source_page_url": "https://stompbox.co.uk/products/blackstar-idx-floor-one-guitar-multi-effects-processor-and-amp-modeller",
+   "source": "OPEN_GRAPH",
+   "additional_urls": [],
+   "retrieved_at": "2026-12-01T04:53:58.152575Z",
+   "note": null
+  },
+  "SB-080": {
+   "status": "FOUND",
+   "url": "https://cdn.shopify.com/s/files/1/1030/1826/6998/files/square-image_-_2026-11-18T111330.573.jpg?v=1795000458",
+   "source_page_url": "https://stompbox.co.uk/products/boss-ms-3-multi-effects-switcher",
+   "source": "OPEN_GRAPH",
+   "additional_urls": [],
+   "retrieved_at": "2026-12-01T04:53:59.188706Z",
+   "note": null
+  },
+  "SB-081": {
+   "status": "FOUND",
+   "url": "https://cdn.shopify.com/s/files/1/1030/1826/6998/files/1494504135-61842200.png?v=1794443423",
+   "source_page_url": "https://stompbox.co.uk/products/line-6-helix-lt-guitar-processor",
+   "source": "OPEN_GRAPH",
+   "additional_urls": [],
+   "retrieved_at": "2026-12-01T04:53:59.844825Z",
+   "note": null
+  },
+  "SB-082": {
+   "status": "FOUND",
+   "url": "https://cdn.shopify.com/s/files/1/1030/1826/6998/files/1702315241-06520000.jpg?v=1794443736",
+   "source_page_url": "https://stompbox.co.uk/products/line-6-hx-one-singular-sounds-guitar-multi-effects-processor-pedal",
+   "source": "OPEN_GRAPH",
+   "additional_urls": [],
+   "retrieved_at": "2026-12-01T04:54:01.077942Z",
+   "note": null
+  },
+  "SB-083": {
+   "status": "FOUND",
+   "url": "https://cdn.shopify.com/s/files/1/1030/1826/6998/files/1710858858-37388100.jpg?v=1794443650",
+   "source_page_url": "https://stompbox.co.uk/products/line-6-pod-express-ultra-compact-guitar-amp-and-effects-processor-pedal",
+   "source": "OPEN_GRAPH",
+   "additional_urls": [],
+   "retrieved_at": "2026-12-01T04:54:02.843067Z",
+   "note": null
+  },
+  "SB-084": {
+   "status": "FOUND",
+   "url": "https://cdn.shopify.com/s/files/1/1030/1826/6998/files/1653147951-32242800.jpg?v=1794443562",
+   "source_page_url": "https://stompbox.co.uk/products/mooer-prime-p1-portable-multi-effects-processor-white",
+   "source": "OPEN_GRAPH",
+   "additional_urls": [],
+   "retrieved_at": "2026-12-01T04:54:03.403924Z",
+   "note": null
+  },
+  "SB-085": {
+   "status": "FOUND",
+   "url": "https://cdn.shopify.com/s/files/1/1030/1826/6998/files/Image_Editor-2025-10-03T115603.654.png?v=1794443615",
+   "source_page_url": "https://stompbox.co.uk/products/nux-amp-academy-stomp-guitar-multi-effects-processor-pedal",
+   "source": "OPEN_GRAPH",
+   "additional_urls": [],
+   "retrieved_at": "2026-12-01T04:54:04.111785Z",
+   "note": null
+  },
+  "SB-086": {
+   "status": "FOUND",
+   "url": "https://cdn.shopify.com/s/files/1/1030/1826/6998/files/square-image_-_2026-11-18T113414.139.jpg?v=1795001798",
+   "source_page_url": "https://stompbox.co.uk/products/boss-ns-2-noise-suppressor-guitar-effects-pedal",
+   "source": "OPEN_GRAPH",
+   "additional_urls": [],
+   "retrieved_at": "2026-12-01T04:54:05.275331Z",
+   "note": null
+  },
+  "SB-087": {
+   "status": "FOUND",
+   "url": "https://cdn.shopify.com/s/files/1/1030/1826/6998/files/square-image-2026-03-13T133742.296.jpg?v=1794443621",
+   "source_page_url": "https://stompbox.co.uk/products/isp-deci-mate-g-mini-noise-gate-guitar-effects-pedal",
+   "source": "OPEN_GRAPH",
+   "additional_urls": [],
+   "retrieved_at": "2026-12-01T04:54:06.273748Z",
+   "note": null
+  },
+  "SB-088": {
+   "status": "FOUND",
+   "url": "https://cdn.shopify.com/s/files/1/1030/1826/6998/files/1655981321-08290900.png?v=1794443552",
+   "source_page_url": "https://stompbox.co.uk/products/kma-machines-pylon-atb-noise-gate-pedal",
+   "source": "OPEN_GRAPH",
+   "additional_urls": [],
+   "retrieved_at": "2026-12-01T04:54:07.166176Z",
+   "note": null
+  },
+  "SB-089": {
+   "status": "FOUND",
+   "url": "https://cdn.shopify.com/s/files/1/1030/1826/6998/files/1499267132-52786200.jpg?v=1794443489",
+   "source_page_url": "https://stompbox.co.uk/products/mooer-audio-noise-killer-noise-reducer-effect-pedal",
+   "source": "OPEN_GRAPH",
+   "additional_urls": [],
+   "retrieved_at": "2026-12-01T04:54:08.481379Z",
+   "note": null
+  },
   "SB-090": {
    "status": "FOUND",
    "url": "https://cdn.shopify.com/s/files/1/1030/1826/6998/files/square-image-28.jpg?v=1794443564",
@@ -45,6 +810,96 @@
    "source": "OPEN_GRAPH",
    "additional_urls": [],
    "retrieved_at": "2026-11-22T20:02:49.377633Z",
+   "note": null
+  },
+  "SB-091": {
+   "status": "FOUND",
+   "url": "https://cdn.shopify.com/s/files/1/1030/1826/6998/files/square-image-2026-02-18T152620.888.jpg?v=1794443660",
+   "source_page_url": "https://stompbox.co.uk/products/chord-rct-4-rechargeable-clip-on-guitar-headstock-tuner",
+   "source": "OPEN_GRAPH",
+   "additional_urls": [],
+   "retrieved_at": "2026-12-01T04:54:09.497654Z",
+   "note": null
+  },
+  "SB-092": {
+   "status": "FOUND",
+   "url": "https://cdn.shopify.com/s/files/1/1030/1826/6998/files/1499267022-45314400.jpg?v=1794443487",
+   "source_page_url": "https://stompbox.co.uk/products/mooer-baby-tuner",
+   "source": "OPEN_GRAPH",
+   "additional_urls": [],
+   "retrieved_at": "2026-12-01T04:54:10.193873Z",
+   "note": null
+  },
+  "SB-093": {
+   "status": "FOUND",
+   "url": "https://cdn.shopify.com/s/files/1/1030/1826/6998/files/1685535480-72812600.jpg?v=1794443912",
+   "source_page_url": "https://stompbox.co.uk/products/nux-ntu-3-flow-tune-guitar-pedal-tuner",
+   "source": "OPEN_GRAPH",
+   "additional_urls": [],
+   "retrieved_at": "2026-12-01T04:54:11.469395Z",
+   "note": null
+  },
+  "SB-094": {
+   "status": "FOUND",
+   "url": "https://cdn.shopify.com/s/files/1/1030/1826/6998/files/square-image-2026-09-16T163539.459.jpg?v=1794444042",
+   "source_page_url": "https://stompbox.co.uk/products/ibanez-wh10v3-wah-guitar-effects-pedal",
+   "source": "OPEN_GRAPH",
+   "additional_urls": [],
+   "retrieved_at": "2026-12-01T04:54:12.423420Z",
+   "note": null
+  },
+  "SB-095": {
+   "status": "FOUND",
+   "url": "https://cdn.shopify.com/s/files/1/1030/1826/6998/files/DOD-Mini-Volume-Guitar-Pedal-Top-1200x1200-1.jpg?v=1794443528",
+   "source_page_url": "https://stompbox.co.uk/products/dod-mini-volume-guitar-effects-pedal",
+   "source": "OPEN_GRAPH",
+   "additional_urls": [],
+   "retrieved_at": "2026-12-01T04:54:13.152140Z",
+   "note": null
+  },
+  "SB-096": {
+   "status": "FOUND",
+   "url": "https://cdn.shopify.com/s/files/1/1030/1826/6998/files/Image_Editor-2025-10-08T104446.874.png?v=1794443605",
+   "source_page_url": "https://stompbox.co.uk/products/nux-bumblebee-guitar-effects-pedalboard-with-bag",
+   "source": "OPEN_GRAPH",
+   "additional_urls": [],
+   "retrieved_at": "2026-12-01T04:54:14.489148Z",
+   "note": null
+  },
+  "SB-097": {
+   "status": "FOUND",
+   "url": "https://cdn.shopify.com/s/files/1/1030/1826/6998/files/square-image-2026-10-29T172231.996.jpg?v=1794444097",
+   "source_page_url": "https://stompbox.co.uk/products/laney-lx10b-combo-bass-guitar-amplifier-10-watts",
+   "source": "OPEN_GRAPH",
+   "additional_urls": [],
+   "retrieved_at": "2026-12-01T04:54:15.154598Z",
+   "note": null
+  },
+  "SB-098": {
+   "status": "FOUND",
+   "url": "https://cdn.shopify.com/s/files/1/1030/1826/6998/files/1674816763-42812800.jpg?v=1794443414",
+   "source_page_url": "https://stompbox.co.uk/products/cort-cm20b-20-watt-electric-bass-guitar-amplifier",
+   "source": "OPEN_GRAPH",
+   "additional_urls": [],
+   "retrieved_at": "2026-12-01T04:54:16.859071Z",
+   "note": null
+  },
+  "SB-099": {
+   "status": "FOUND",
+   "url": "https://cdn.shopify.com/s/files/1/1030/1826/6998/files/square-image-71.jpg?v=1794443524",
+   "source_page_url": "https://stompbox.co.uk/products/nux-verb-core-deluxe-rever-guitar-effects-pedal",
+   "source": "OPEN_GRAPH",
+   "additional_urls": [],
+   "retrieved_at": "2026-12-01T04:54:17.609617Z",
+   "note": null
+  },
+  "SB-100": {
+   "status": "FOUND",
+   "url": "https://cdn.shopify.com/s/files/1/1030/1826/6998/files/square-image-2026-10-01T173025.121.jpg?v=1794444062",
+   "source_page_url": "https://stompbox.co.uk/products/nux-mg-50li-multi-fx-modeler-profiler-in-shadow-mist",
+   "source": "OPEN_GRAPH",
+   "additional_urls": [],
+   "retrieved_at": "2026-12-01T04:54:18.630760Z",
    "note": null
   }
  }

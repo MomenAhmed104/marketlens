@@ -2,7 +2,9 @@
 
 Prepared offline on 23 Nov 2026 (Stage 9.0), then run live under budget control: the smoke test
 (Stage 9.1) and Runs A and B (Stage 9.2), all reconciled cleanly in the Stage 9 ledger
-($1.023 of $3.00 committed). A2 / B2 have not been run. Spending control:
+($1.023 of $3.00 committed). A2 / B2 have not been run; on 24 Nov 2026 the user changed them to
+run **with discovery** (draft amendment [amendment-a2b2.md](amendment-a2b2.md), runner
+`app/stage9/run_a2b2.py`, offline tests only). Spending control:
 [../stage9-budget.md](../stage9-budget.md). Live state (ledger, isolated evaluation database,
 run artifacts, review files) is in the git-ignored `data/stage9/`.
 
@@ -32,7 +34,7 @@ name omits "Figured"; SB-030 string count and handedness unknown; SB-055 brand s
 Electronics" in the brand column but "Emma Electronic" in the name.
 
 Planned runs (at most 5 products per run): **A** SB-001, SB-028, SB-017 and **B** SB-030,
-SB-090, SB-055, both with discovery; optional re-runs **A2** / **B2** without discovery after
+SB-090, SB-055, both with discovery; optional re-runs **A2** / **B2** (the key says without discovery; amendment stage9-a2b2 turns it on) after
 reviewer decisions in the evaluation database.
 
 ## Answer key (approved 23 Nov 2026)
@@ -196,3 +198,66 @@ python -m app.stage9.smoke run   --dir ../data/stage9 <same prices>            #
   all; never applied). `review_pack decisions-check` validates it and prints what would be
   written without writing. The reviewer's spreadsheet is `verification-worksheet.csv` (evidence
   quote or reference required for any verified field).
+
+## Stage 9.2 A2 / B2 preparation (24 Nov 2026, offline only)
+
+- **Amendment** `stage9-a2b2` v1 ([amendment-a2b2.md](amendment-a2b2.md) / `.json`, schema
+  `app/stage9/amendment.py`): discovery ON for A2 / B2; 24 targets (13 configured + 11 approved);
+  new candidates pending and unsearched; outcome classes (system failure, budget truncation,
+  legitimate NO_MATCH, not found, unknown coverage); answer key pinned by SHA-256 and not edited;
+  Run A / B artifacts pinned by SHA-256. **DRAFT until the user approves it.**
+- **Runner** `python -m app.stage9.run_a2b2 check|run --run A2|B2` (the original `run_ab` is
+  unchanged). Checks the exact 13 decisions (benchmark false), the 24 targets, LLM 1, automatic
+  search off, no repeat, A2 before B2 (reconciled, untruncated, clean checks), $0.75 per run and
+  $1.50 combined inside the $3.00 ledger, and a cost projection from the base run's real costs.
+  After the run it verifies the decisions are unchanged and no pending or rejected domain was
+  searched (`a2b2-checks.json` in the artifact folder).
+- **Report** `python -m app.stage9.report_a2b2 --dir ../data/stage9`: A vs A2, B vs B2 from
+  artifacts only (`data/stage9/review/a2b2-report.md|json`).
+- **Projection (HYPOTHESIS, 24 Nov 2026):** A2 $0.736-0.774 (EXCEEDS the $0.75 cap with the
+  meter's one-call headroom), B2 $0.691-0.768 (AT_RISK). The runner refuses both without
+  `--accept-truncation-risk`; this needs a user decision before any paid run.
+- Tests: `tests/test_stage9_run_a2b2.py` (mocked; A and B produced by `run_ab` in a temp folder).
+
+## Stage 9 final execution (1 Dec 2026)
+
+- **Amendment approved** by the user on 1 Dec 2026 with the caps raised to $0.90 per run and $1.80 for
+  A2 + B2 (`RUN_CAP_USD` / `COMBINED_CAP_USD` in `run_a2b2.py`, `budget` in the amendment JSON); the
+  answer key is unchanged.
+- **A2** `run-20261201T000351Z-410bbf25`: COMPLETED, all stages completed, post-run checks clean, ledger
+  RECONCILED, $0.7925 (Exa $0.747, OpenRouter $0.0455), 0 refused attempts.
+- **B2** `run-20261201T000829Z-47f59600`: COMPLETED, all stages completed, post-run checks clean, 0 refused
+  attempts, but ledger **NEEDS_REVIEW**: 3 OpenRouter attempts never answered before close (most likely
+  transport timeouts retried successfully; the pipeline recorded 42/42 LLM calls OK), charged at their
+  worst case ($0.0329). Total $0.7696 (provider-reported $0.7367). Not resolved: needs the real OpenRouter
+  figure (`python -m app.stage9.cli resolve ...`). Ledger: $2.5855 committed, $0.4145 left.
+- **Stage 9.4 offline validation:** `tests/test_stage9_offline_validation.py` (15 tests, skipped without the
+  git-ignored artifacts): A/B pins, report with sockets blocked, approved scope kept, NO_MATCH never a
+  system failure, budget truncation reported apart, unknown coverage excluded, ledger snapshots, the
+  verification pack, and the replay server. Failure behaviour itself is covered by the existing suites
+  (`test_stage9_budget.py`, `test_pipeline.py`, `test_intelligence_agent.py`, `test_intelligence_rules.py`).
+- **Human verification pack:** `python -m app.stage9.final_pack build|check --dir ../data/stage9` writes
+  `data/stage9/review/final-verification/` (48 items; decisions CSV never overwritten by `build`).
+- **Human verification (COMPLETE, 1 Dec 2026):** the user reviewed all 48 items; decisions recorded in
+  `verification-decisions.csv` (blank original kept as `verification-decisions.unfilled-20261201.csv.bak`)
+  and validated by `python -m app.stage9.final_pack check --dir ../data/stage9`: `decided 48 / items 48`,
+  no problems, exit 0 (`verification-decisions.validated.json`). 48 ACCEPT, 0 REJECT, 0 UNSURE:
+  - A: all 22 proposed EXACT_MATCH results accepted as the correct product and variant.
+  - B: all 9 price-eligible results accepted as correct current standard GBP prices. SB-001 and SB-028
+    stay excluded from price scoring (Stompbox baselines unconfirmed), so price competitiveness is not
+    demonstrated.
+  - C1 / C2: 10 SIMILAR_MATCH and 5 REVIEW_REQUIRED samples accepted.
+  - D: both possible missed matches (B2, SB-030) confirmed as legitimate NO_MATCH: Audio Direct is a
+    different model and finish (Roasted Saint Soap, Ice Blue); GigGear's Artisan Flame page states no
+    finish, so the evidence is insufficient to establish a match to the Amethyst Purple product.
+  Scope: the questions covered product match (A, C, D) and price (B); discovery relevance, availability
+  and full extraction accuracy were not part of this review.
+- **Dashboard walkthrough:** `python -m app.stage9.replay --dir ../data/stage9` serves the four recorded runs
+  to the built dashboard with no provider keys (new runs 503) and a throwaway review-database copy.
+  Checklist: `data/stage9/review/dashboard-walkthrough-checklist.md`. **COMPLETE:** the user confirmed
+  on 1 Dec 2026 that the replay walkthrough was completed successfully.
+- **Report:** `data/stage9/review/marketlens-demo-evaluation-report.md` (artifacts only).
+- **Status: Stage 9 COMPLETE (final sign-off 1 Dec 2026).** A2 / B2 execution COMPLETE; offline
+  validation COMPLETE; human verification COMPLETE (48/48 ACCEPT, 0 REJECT, 0 UNSURE); dashboard
+  walkthrough COMPLETE; final sign-off COMPLETE. Limitations stand: no general market-wide accuracy
+  claim, and price competitiveness is not demonstrated (SB-001 and SB-028 baselines unconfirmed).

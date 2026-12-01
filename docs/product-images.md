@@ -126,15 +126,29 @@ Reads each product's own `product_url` and updates the sidecar. Rules:
 
 Restart the backend to load a new sidecar.
 
-**Current sidecar (22 Nov 2026 sample of 5 products):** 4 images found (SB-017, SB-028, SB-030,
-SB-090; checked visually) and 1 failure (SB-001: its catalogue `product_url` returns HTTP 404).
-The other 95 products have no record and show a placeholder. A controlled collection for them has
-not been run.
+**Current sidecar (full collection, 1 Dec 2026):** 100 records, one per catalogue product.
+`--all` (direct Stompbox pages only; no paid service) looked up the 96 products without an image;
+every catalogue URL (old `/product/<slug>/` form) redirected to the same handle under `/products/`,
+except SB-001 (HTTP 404). Verification after collection:
 
-**Tracking:** the sidecar is currently untracked (not git-ignored). It holds only metadata about
-the client's own product pages (URLs, statuses, timestamps), no third-party content, and the
-backend reads it at startup, so it fits the tracked catalogue workbook next to it. Recommendation:
-track it (commit it with this stage). The image cache stays git-ignored.
+- Identity: each page's public Shopify product JSON (`/products/<handle>.js`) was read; the
+  product title matches the catalogue product name, the brand matches, each product has a single
+  variant, and the stored image is the product's featured image (all 99 FOUND records).
+- SB-001: the catalogue URL returns 404; Stompbox site search returned one RC-5 product
+  (`/products/boss-rc-5-loop-station-guitar-effect-pedal`, title identical to the catalogue name).
+  The record's `source_page_url` is that page and its `note` records the correction. The workbook
+  `product_url` is unchanged.
+- Visual check of all 100 images (finish, colour, model, handedness). SB-044 (Bromo Tahoma,
+  left-handed) is `INVALID`: the primary image and the other three gallery images on the Stompbox
+  page appear to show a right-handed guitar. Its URL is kept; it is not shown.
+- Every FOUND image is in the cache, decodes fully (Windows imaging codecs), and no two products share
+  an image URL or identical bytes.
+
+Result: 99 FOUND, 1 INVALID (SB-044, variant mismatch). 18 of the 99 products are listed as
+unavailable on Stompbox (their page and image are still valid).
+
+**Tracking:** the sidecar is tracked in git (it holds only metadata about the client's own product
+pages). The image cache stays git-ignored.
 
 ## Dashboard
 

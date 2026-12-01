@@ -1,0 +1,87 @@
+{
+ "amendment_id": "stage9-a2b2",
+ "version": 1,
+ "status": "APPROVED: by the user on 2026-12-01 (Stage 9 final execution instructions), with the per-run cap raised to 0.90 USD and the combined cap to 1.80 USD; prepared 2026-11-24 as a draft.",
+ "prepared_at": "2026-11-24",
+ "amends_answer_key": "docs/stage9/answer-key.json",
+ "amends_answer_key_sha256": "5fd8df95c200b253e8edf98f4218ec5a167c42d36ffe27b704f35edd890c0ccc",
+ "purpose": "A2 and B2 evaluate the complete MarketLens demo workflow end to end (LLM 1 competitor discovery, Python classification and eligibility rules, human-review decisions, product search on every eligible domain, page retrieval, LLM 2 extraction with verbatim evidence, deterministic matching and price validation, and the dashboard output), not only the effect of adding the 11 reviewer-approved retailers. Runs A and B are the baseline: same products, same discovery settings, 13 searched domains instead of 24.",
+ "planned_runs": [
+  {"name": "A2", "base_run": "A", "product_ids": ["SB-001", "SB-028", "SB-017"], "run_discovery": true,
+   "note": "Replaces the answer key's A2 (discovery off). Same products as A."},
+  {"name": "B2", "base_run": "B", "product_ids": ["SB-030", "SB-090", "SB-055"], "run_discovery": true,
+   "note": "Replaces the answer key's B2 (discovery off). Same products as B. Starts only after A2 is reconciled."}
+ ],
+ "search_scope": {
+  "configured_domains": ["andertons.co.uk", "bax-shop.co.uk", "gear4music.com", "gibson.com", "guitarguitar.co.uk",
+   "langleyguitarcentre.co.uk", "perfectpitch.co.uk", "projectmusic.co.uk", "southlondonmusicshop.co.uk",
+   "the58sound.com", "themusicdept.com", "thomann.co.uk", "yamahamusiclondon.com"],
+  "approved_domains": ["absolutemusic.co.uk", "audiodirect.co.uk", "bonnersmusic.co.uk", "ccmusicshop.co.uk",
+   "giggear.co.uk", "guitarspedalsampsandstuff.co.uk", "hotroxuk.com", "joaniesmusic.com", "peachguitars.com",
+   "promenademusic.co.uk", "themusicbank.co.uk"],
+  "rejected_domains": ["fairdealmusic.co.uk", "justpedals.co.uk"],
+  "approved_benchmark_eligible": false,
+  "automatic_search": false,
+  "expected_target_count": 24
+ },
+ "changed": [
+  "planned_runs A2 and B2: run_discovery false -> true.",
+  "Search targets for A2 / B2: the 13 configured competitors plus the 11 reviewer-approved domains (24), passed explicitly as the run's domain list. The answer key's README estimate ('13 configured + 3 approved') is superseded."
+ ],
+ "preserved": [
+  "Product groups: A2 = SB-001, SB-028, SB-017; B2 = SB-030, SB-090, SB-055.",
+  "Every answer-key entry unchanged: identity rules (exact_requires, not_exact_if), similar examples, non-match distinctions, retailer expectations and their labels (VERIFIED / HYPOTHESIS / UNKNOWN), evidence requirements.",
+  "Price exclusions: SB-001 and SB-028 are excluded from price-comparison scoring; SB-017, SB-030, SB-090 and SB-055 are eligible on their workbook baselines.",
+  "Scoring rules (backend/app/stage9/scoring.py, unchanged): NO_MATCH is never a failure; NOT_SEARCHED products are left out of every match metric; UNKNOWN expectations and unverified candidates are left out; discovery relevance and extraction accuracy need a human Verifications file.",
+  "Benchmark rule: only EXACT_MATCH offers from benchmark-eligible sellers are direct price comparisons. The 11 approved domains have benchmark permission false, so their offers can appear as matches and alternative prices but never as price comparisons.",
+  "Spending control: existing $3.00 ledger, reservation before the run, HTTP meter on every attempt, $0.90 per-run cap and $1.80 for A2 + B2 (user authorisation of 1 Dec 2026)."
+ ],
+ "candidate_handling": [
+  "LLM 1 discovery runs for every product, with the same limits as A / B (global queries, profile searches, candidate cap).",
+  "Every new or rediscovered candidate goes through the existing Python rules unchanged: classification safeguards, automatic search eligibility (rules.is_search_eligible) and exception-based review.",
+  "A candidate with no reviewer decision stays pending in the evaluation database (data/stage9/review.sqlite3), whatever its eligibility. Automatic search is off (PIPELINE_SEARCH_AUTO_APPROVED=false, forced by the runner) and the run's domain list is the 24 targets, so no new candidate is searched in A2 / B2.",
+  "No candidate receives benchmark permission: automatic eligibility never grants it, and the runner writes no decision.",
+  "Existing decisions are kept: the 11 approvals (search only, benchmark false) and 2 rejections. A rediscovered approved or rejected domain keeps its decision. The runner verifies the 13 decisions are byte-identical before and after each run.",
+  "Newly discovered candidates are reported (domain, type, class, eligibility, reasons, evidence URLs) for a later human review; that review is not part of A2 / B2."
+ ],
+ "outcome_classes": [
+  {"code": "SYSTEM_FAILURE", "meaning": "The system did not produce an answer it should have: a failed search request, a page not retrieved (FAILED, BLOCKED, timeout), an extraction or Task A failure (invalid or truncated LLM output), a failed or partial pipeline stage, a product not finished, or discovery failing / running without LLM 1.", "scoring": "Counted and listed separately. Never counted as NO_MATCH. Left out of match metrics (as the scorer already does for missing pages and unfinished products)."},
+  {"code": "BUDGET_TRUNCATION", "meaning": "The budget meter refused at least one attempt because the run's reservation was nearly used (refused_attempts > 0).", "scoring": "A system limitation of the evaluation, not of MarketLens. Reported separately; the affected product / pages are SYSTEM_FAILURE for scoring. B2 does not start after a truncated A2 without a new decision."},
+  {"code": "LEGITIMATE_NO_MATCH", "meaning": "A page was retrieved and extracted, and Python decided NO_MATCH (another product, a category or guide page, a forum).", "scoring": "A correct, normal outcome. Never a failure. Counted in outcome tallies."},
+  {"code": "NOT_FOUND_IN_SEARCH", "meaning": "A domain was searched but no candidate page was selected for the product.", "scoring": "Unknown market coverage: never evidence that the retailer does not sell the product (CLAUDE.md section 10). Counted per domain; never scored as right or wrong unless the key has a non-UNKNOWN expectation for that domain."},
+  {"code": "UNKNOWN_COVERAGE", "meaning": "A domain the run did not search (pending, rejected, not a target) or an answer-key expectation labelled UNKNOWN.", "scoring": "Left out of every metric."}
+ ],
+ "new_domain_expectations": [
+  {"text": "The 11 reviewer-approved domains have no product-level history for any of the six products: every expectation for them is UNKNOWN, so they add no denominator to retrieval_vs_answer_key.", "label": "UNKNOWN"},
+  {"text": "Searching 24 instead of 13 domains may add EXACT_MATCH, SIMILAR_MATCH or REVIEW_REQUIRED candidates, especially for SB-055 and SB-090, which had no candidates in Run B.", "label": "HYPOTHESIS"},
+  {"text": "Direct price comparisons cannot increase because of the 11 domains (benchmark false); any improvement shows as alternative prices or matches.", "label": "VERIFIED", "source": "Evaluation database decisions (11 approvals, benchmark false, user decisions of 23 Nov 2026) and the unchanged matching benchmark rule."},
+  {"text": "Discovery in A2 / B2 will largely rediscover the candidates already stored from A / B; the number of genuinely new domains is unknown.", "label": "HYPOTHESIS"}
+ ],
+ "budget": {"per_run_cap_usd": "0.90", "combined_cap_usd": "1.80", "ledger_ceiling_usd": "3.00"},
+ "base_artifacts": {
+  "A": {"folder": "20261123T193905Z-runA-run-20261123T193905Z-4d27182a", "run_id": "run-20261123T193905Z-4d27182a",
+        "sha256": {"manifest.json": "d5f1db9747a404132a0c613ba9bea37cb9ce8a46b67f7912e91874595187d163",
+                   "run.json": "294a3b2175c7863793e8d8b5e41ff44c9db12d11a87cece5025d5aa0ce146ecb",
+                   "result.json": "c17952914951a368a656ff458e0b535acf59146c12881507d318cba41231861e",
+                   "events.json": "b1135b8362bd0e5199e36d6845fbc0a3e6270fa20240e0fd5e8512f96adab84b",
+                   "ledger.json": "c6bd1d888ec8adf166fdbec8fdc3b4a90a76b7e2c879bf0f26a6b7f0665516f7"}},
+  "B": {"folder": "20261123T195249Z-runB-run-20261123T195250Z-cde5f018", "run_id": "run-20261123T195250Z-cde5f018",
+        "sha256": {"manifest.json": "80d8dfc341369fe03a246a220d26b32865135fa97dd64cfd9f28db9a5933b2a0",
+                   "run.json": "d2d5ffe52b76a4ecffcb521c6271d6340923075913d3acdbf1862c2bb752179f",
+                   "result.json": "b55cee2124d39a82166f72574901f064e3e5dcad9f834663c125605104e2d810",
+                   "events.json": "94659e23d2148126462115b40d957038694f8a354879a19e36e89b49e778e182",
+                   "ledger.json": "55357acd122ea449627a391b32ec95c92e93e8a96b7933eb41ef495f8c267713"}}
+ },
+ "comparison_metrics": [
+  "search coverage: targets, domains searched, search requests and errors, domains returning a selected page",
+  "pages requested, retrieved, blocked and failed",
+  "extraction statuses and Task A proposals",
+  "outcomes: EXACT_MATCH, EQUIVALENT_VARIANT, SIMILAR_MATCH, REVIEW_REQUIRED, NO_MATCH per product",
+  "exact-match precision (scorer rules; human verification where available)",
+  "price comparisons eligible, and alternative prices",
+  "candidates found on the 11 approved domains",
+  "discovery: candidates, newly discovered domains (not seen in A / B), automatically eligible, pending",
+  "system failures and budget truncation, separate from NO_MATCH and unknown coverage",
+  "cost per run (ledger), cost per product, duration"
+ ]
+}

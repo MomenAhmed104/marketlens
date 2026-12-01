@@ -8,9 +8,15 @@ UI, landing page, product images) and Stage 9 are committed on `wip/uk-gate-2026
 Nothing has been pushed (remote `origin` = github.com/MomenAhmed104/marketlens, empty; it appears
 **public**, and the catalogue workbook and `product_images.json` are tracked in history, so do not
 push until the user resolves visibility). Stage 9 (see "Stage 9" below and `docs/stage9/README.md`):
-budget-controlled live evaluation; smoke test and Runs A and B completed and reconciled ($1.023 of
-the $3.00 Stage 9 ceiling); 13 user decisions applied to the isolated evaluation database; A2 / B2
-not run. Do not start any further live (paid) run without explicit user authorisation. Both
+budget-controlled live evaluation; smoke test and Runs A and B completed and reconciled; 13 user
+decisions applied to the isolated evaluation database; A2 / B2
+run on 1 Dec 2026 under the approved amendment (`docs/stage9/amendment-a2b2.md`, discovery ON, 24
+targets, $0.90 / run). **Stage 9 is COMPLETE (signed off 1 Dec 2026):** A2 / B2 execution COMPLETE;
+offline validation COMPLETE; human verification COMPLETE (48/48 items ACCEPT, 0 REJECT, 0 UNSURE;
+`final_pack check` exit 0); dashboard replay walkthrough COMPLETE (completed successfully, user
+confirmation); final sign-off COMPLETE (see "Stage 9 final execution" in `docs/stage9/README.md`). No
+general market-wide accuracy is claimed. Price competitiveness is not demonstrated:
+the only direct comparisons are for SB-001 and SB-028, whose baselines are unconfirmed. Do not start any further live (paid) run without explicit user authorisation. Both
 models are `openai/gpt-6-luna` (see "OpenRouter configuration"); without `OPENROUTER_API_KEY`
 both agents run in `LLM_DISABLED` mode. The SB-028 price baseline (£579, recorded as a sale
 price) is still unconfirmed.\
@@ -1096,8 +1102,11 @@ or provide its path.
         `IMAGE_PROXY_KNOWN_URLS_ONLY`. Not hardened for public exposure (no auth or rate limits).
     -   Collector: `--ids` or explicit `--all`, `--dry-run`, unknown IDs fail first, stale records dropped,
         one retry for transient failures, failed refresh keeps the old image, merge-on-write, atomic writes.
-        Sidecar: 5 products sampled, 4 found, SB-001 404; the other 95 not collected (deferred). The
-        sidecar is untracked; recommendation: track it (user decision).
+        Sidecar (full collection, 1 Dec 2026, direct Stompbox pages only): 100 records, 99 FOUND and
+        verified (title / brand / single variant / featured image against Stompbox product JSON, plus a
+        visual check), 1 INVALID (SB-044 left-handed, Stompbox images appear right-handed). SB-001's
+        catalogue URL is 404; its record uses the live page found by Stompbox site search (workbook
+        unchanged). The sidecar is tracked. See `docs/product-images.md`.
     -   Frontend tests: `maxWorkers: '50%'`, `testTimeout` 20 s, Testing Library `asyncUtilTimeout` 5 s
         (the full suite timed out at random under load).
     -   Legacy saved runs: `extraction_status` `SKIPPED_LLM_DISABLED` (the pre-12-Nov-2026 name of
